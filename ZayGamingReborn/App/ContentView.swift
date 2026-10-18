@@ -8,17 +8,17 @@
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
+
+  @State private var homeViewModel = HomeViewModel()
+
+  var body: some View {
+    NavigationStack {
+      HomeView(viewModel: homeViewModel)
     }
+  }
+
 }
 
 #Preview {
-    ContentView()
+  ContentView()
 }

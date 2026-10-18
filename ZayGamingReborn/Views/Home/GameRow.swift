@@ -30,10 +30,13 @@ struct GameRow: View {
         Image(systemName: "star.fill")
           .foregroundStyle(.yellow)
           .padding(.leading, Metrics.starLeading)
+          .layoutPriority(1)
 
         Text(game.ratingText)
           .font(.system(size: 14))
+          .fixedSize(horizontal: true, vertical: false)
           .padding(.leading, Metrics.ratingLeading)
+          .layoutPriority(1)
       }
 
       info
@@ -53,9 +56,10 @@ private extension GameRow {
     } placeholder: {
       ProgressView()
     }
-    .clipShape(RoundedRectangle(cornerRadius: Metrics.cornerRadius))
     .scaledToFit()
-    .frame(width: Metrics.posterSize.width, height: Metrics.posterSize.height)
+    .frame(maxWidth: Metrics.posterSize.width)
+    .aspectRatio(Metrics.posterSize.width / Metrics.posterSize.height, contentMode: .fit)
+    .clipShape(RoundedRectangle(cornerRadius: Metrics.cornerRadius))
   }
 
   var info: some View {
