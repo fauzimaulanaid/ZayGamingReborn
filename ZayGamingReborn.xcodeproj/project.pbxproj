@@ -6,6 +6,10 @@
 	objectVersion = 110;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		DE3C86943084D85100799787 /* CachedAsyncImage in Frameworks */ = {isa = PBXBuildFile; productRef = DE3C86933084D85100799787 /* CachedAsyncImage */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		DE3C86783084D13E00799787 /* ZayGamingReborn.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ZayGamingReborn.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -22,6 +26,7 @@
 		DE3C86753084D13E00799787 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				DE3C86943084D85100799787 /* CachedAsyncImage in Frameworks */,
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -60,6 +65,9 @@
 				DE3C867A3084D13E00799787 /* ZayGamingReborn */,
 			);
 			name = ZayGamingReborn;
+			packageProductDependencies = (
+				DE3C86933084D85100799787 /* CachedAsyncImage */,
+			);
 			productName = ZayGamingReborn;
 			productReference = DE3C86783084D13E00799787 /* ZayGamingReborn.app */;
 			productType = "com.apple.product-type.application";
@@ -88,6 +96,9 @@
 			);
 			mainGroup = DE3C866F3084D13E00799787;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				DE3C86923084D85100799787 /* XCRemoteSwiftPackageReference "swiftui-cached-async-image" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = DE3C86793084D13E00799787 /* Products */;
 			projectDirPath = "";
@@ -320,6 +331,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		DE3C86923084D85100799787 /* XCRemoteSwiftPackageReference "swiftui-cached-async-image" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/lorenzofiamingo/swiftui-cached-async-image";
+			requirement = {
+				kind = exactVersion;
+				version = 2.1.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		DE3C86933084D85100799787 /* CachedAsyncImage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DE3C86923084D85100799787 /* XCRemoteSwiftPackageReference "swiftui-cached-async-image" */;
+			productName = CachedAsyncImage;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = DE3C86703084D13E00799787 /* Project object */;
 	validationLevel = 1;
