@@ -11,7 +11,7 @@ struct AboutView: View {
   var body: some View {
     ScrollView {
       VStack(spacing: 0) {
-        Image("BannerLinkedIn")
+        Image(decorative: "BannerLinkedIn")
           .resizable()
           .scaledToFill()
           .frame(maxWidth: .infinity)
@@ -24,6 +24,7 @@ struct AboutView: View {
           .frame(width: 200, height: 200)
           .clipShape(Circle())
           .padding(.top, 32)
+          .accessibilityLabel("Profile photo of Muhammad Fauzi Maulana")
 
         Text("Muhammad Fauzi Maulana")
           .font(.headline)
@@ -42,5 +43,5 @@ struct AboutView: View {
 }
 
 #Preview {
-    AboutView()
+  AboutView()
 }
