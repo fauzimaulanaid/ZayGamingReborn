@@ -33,7 +33,7 @@ struct GameRow: View {
           .layoutPriority(1)
 
         Text(game.ratingText)
-          .font(.system(size: 14))
+          .font(.subheadline)
           .fixedSize(horizontal: true, vertical: false)
           .padding(.leading, Metrics.ratingLeading)
           .layoutPriority(1)
@@ -51,24 +51,35 @@ struct GameRow: View {
 private extension GameRow {
 
   var poster: some View {
-    CachedAsyncImage(url: URL(string: game.posterUrl)) { image in
-      image.resizable()
-    } placeholder: {
-      ProgressView()
-    }
-    .scaledToFit()
-    .frame(maxWidth: Metrics.posterSize.width)
-    .aspectRatio(Metrics.posterSize.width / Metrics.posterSize.height, contentMode: .fit)
-    .clipShape(RoundedRectangle(cornerRadius: Metrics.cornerRadius))
+    Color(.tertiarySystemFill)
+      .aspectRatio(Metrics.posterSize.width / Metrics.posterSize.height, contentMode: .fit)
+      .frame(maxWidth: Metrics.posterSize.width)
+      .overlay {
+        CachedAsyncImage(url: URL(string: game.posterUrl)) { phase in
+          switch phase {
+          case .success(let image):
+            image
+              .resizable()
+              .scaledToFill()
+          case .failure:
+            Image(systemName: "photo")
+              .font(.title)
+              .foregroundStyle(.secondary)
+          default:
+            ProgressView()
+          }
+        }
+      }
+      .clipShape(RoundedRectangle(cornerRadius: Metrics.cornerRadius))
   }
 
   var info: some View {
     VStack(alignment: .leading, spacing: Metrics.textSpacing) {
       Text(game.gameTitle)
-        .font(.system(size: 22, weight: .bold))
+        .font(.title2.bold())
 
       Text(game.releaseDate)
-        .font(.system(size: 17))
+        .font(.body)
     }
   }
 
