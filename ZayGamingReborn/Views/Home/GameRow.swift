@@ -77,6 +77,7 @@ private extension GameRow {
     VStack(alignment: .leading, spacing: Metrics.textSpacing) {
       Text(game.gameTitle)
         .font(.title2.bold())
+        .lineLimit(1)
 
       Text(game.releaseDate)
         .font(.body)
