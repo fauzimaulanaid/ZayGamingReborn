@@ -19,33 +19,39 @@ struct ContentView: View {
           HomeView(viewModel: homeViewModel)
         }
       } label: {
-        Label {
-          Text("Games")
-        } icon: {
-          Image(uiImage: .outlinedSymbol("gamecontroller"))
-        }
+        tabLabel("Games", icon: TabIcon.games)
       }
       Tab {
         AboutView()
       } label: {
-        Label {
-          Text("About")
-        } icon: {
-          Image(uiImage: .outlinedSymbol("person"))
-        }
+        tabLabel("About", icon: TabIcon.about)
       }
+    }
+  }
+
+  private func tabLabel(_ title: LocalizedStringKey, icon: UIImage) -> some View {
+    Label {
+      Text(title)
+    } icon: {
+      Image(uiImage: icon)
     }
   }
 
 }
 
+private enum TabIcon {
+
+  static let games = UIImage.outlinedSymbol("gamecontroller")
+  static let about = UIImage.outlinedSymbol("person")
+
+}
+
 private extension UIImage {
 
-  /// Tab bars swap SF Symbols for their `.fill` variant. Flattening the symbol into a
-  /// template bitmap keeps it outlined in every state.
   static func outlinedSymbol(_ name: String) -> UIImage {
     let configuration = UIImage.SymbolConfiguration(pointSize: 22, weight: .regular)
     guard let symbol = UIImage(systemName: name, withConfiguration: configuration) else {
+      assertionFailure("Unknown SF Symbol name: \(name)")
       return UIImage()
     }
     let flattened = UIGraphicsImageRenderer(size: symbol.size).image { _ in
