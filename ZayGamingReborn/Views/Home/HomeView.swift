@@ -9,7 +9,11 @@ import SwiftUI
 
 struct HomeView: View {
 
+  @Environment(\.openURL) private var openURL
+
   let viewModel: HomeViewModel
+
+  private static let githubURL = URL(string: "https://github.com/fauzimaulanaid")!
 
   var body: some View {
     ScrollView {
@@ -24,6 +28,22 @@ struct HomeView: View {
     .background(Color(.systemGroupedBackground))
     .navigationTitle("Zay Gaming")
     .navigationBarTitleDisplayMode(.inline)
+    .toolbar {
+      ToolbarItemGroup(placement: .topBarTrailing) {
+        Button("Open Github", systemImage: "globe", action: openGithub)
+        // TODO: enable once FavoriteView exists
+        Button("Navigate to Favorite", systemImage: "heart.fill", action: navigateToFavorite)
+          .disabled(true)
+      }
+    }
+  }
+
+  private func openGithub() {
+    openURL(Self.githubURL)
+  }
+
+  private func navigateToFavorite() {
+    // TODO: push FavoriteView
   }
 
 }
