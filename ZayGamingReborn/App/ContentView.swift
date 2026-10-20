@@ -6,15 +6,58 @@
 //
 
 import SwiftUI
+import UIKit
 
 struct ContentView: View {
 
   @State private var homeViewModel = HomeViewModel()
 
   var body: some View {
-    NavigationStack {
-      HomeView(viewModel: homeViewModel)
+    TabView {
+      Tab {
+        NavigationStack {
+          HomeView(viewModel: homeViewModel)
+        }
+      } label: {
+        tabLabel("Games", icon: TabIcon.games)
+      }
+      Tab {
+        AboutView()
+      } label: {
+        tabLabel("About", icon: TabIcon.about)
+      }
     }
+  }
+
+  private func tabLabel(_ title: LocalizedStringKey, icon: UIImage) -> some View {
+    Label {
+      Text(title)
+    } icon: {
+      Image(uiImage: icon)
+    }
+  }
+
+}
+
+private enum TabIcon {
+
+  static let games = UIImage.outlinedSymbol("gamecontroller")
+  static let about = UIImage.outlinedSymbol("person")
+
+}
+
+private extension UIImage {
+
+  static func outlinedSymbol(_ name: String) -> UIImage {
+    let configuration = UIImage.SymbolConfiguration(pointSize: 22, weight: .regular)
+    guard let symbol = UIImage(systemName: name, withConfiguration: configuration) else {
+      assertionFailure("Unknown SF Symbol name: \(name)")
+      return UIImage()
+    }
+    let flattened = UIGraphicsImageRenderer(size: symbol.size).image { _ in
+      symbol.withTintColor(.black, renderingMode: .alwaysOriginal).draw(at: .zero)
+    }
+    return flattened.withRenderingMode(.alwaysTemplate)
   }
 
 }
