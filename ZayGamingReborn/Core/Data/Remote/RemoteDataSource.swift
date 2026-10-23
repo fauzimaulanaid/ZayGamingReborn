@@ -1,0 +1,74 @@
+//
+//  RemoteDataSource.swift
+//  ZayGamingReborn
+//
+//  Created by Muhammad Fauzi Maulana on 23/10/26.
+//
+
+import Foundation
+import Alamofire
+import Combine
+
+protocol RemoteDataSourceProtocol: AnyObject {
+  
+  func getGames() -> AnyPublisher<[GameResponse], Error>
+  
+  func getGameDetail(gameId id: Int) -> AnyPublisher<GameResponse, Error>
+  
+}
+
+final class RemoteDataSource: NSObject {
+  
+  private override init() {}
+  
+  static let sharedInstance: RemoteDataSource = RemoteDataSource()
+  
+}
+
+extension RemoteDataSource: RemoteDataSourceProtocol {
+  
+  func getGames() -> AnyPublisher<[GameResponse], any Error> {
+    return Future<[GameResponse], Error> { completion in
+      if let url = Endpoints.Gets.games.url {
+        AF.request(url)
+          .validate()
+          .responseDecodable(of: GamesResponse.self) { response in
+            switch response.result {
+            case .success(let value):
+              completion(.success(value.games))
+            case .failure(let error):
+              completion(.failure(APIError.requestFailed(
+                statusCode: response.response?.statusCode,
+                underlying: error
+              )))
+            }
+          }
+      } else {
+        completion(.failure(APIError.invalidURL))
+      }
+    }.eraseToAnyPublisher()
+  }
+  
+  func getGameDetail(gameId id: Int) -> AnyPublisher<GameResponse, any Error> {
+    return Future<GameResponse, Error> { completion in
+      if let url = Endpoints.Gets.gameDetail(id: id).url {
+        AF.request(url)
+          .validate()
+          .responseDecodable(of: GameResponse.self) { response in
+            switch response.result {
+            case .success(let value):
+              completion(.success(value))
+            case .failure(let error):
+              completion(.failure(APIError.requestFailed(
+                statusCode: response.response?.statusCode,
+                underlying: error
+              )))
+            }
+          }
+      } else {
+        completion(.failure(APIError.invalidURL))
+      }
+    }.eraseToAnyPublisher()
+  }
+  
+}
