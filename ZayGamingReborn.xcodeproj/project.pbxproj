@@ -8,10 +8,12 @@
 
 /* Begin PBXBuildFile section */
 		DE3C86943084D85100799787 /* CachedAsyncImage in Frameworks */ = {isa = PBXBuildFile; productRef = DE3C86933084D85100799787 /* CachedAsyncImage */; };
+		DEB192AC308AFE6100B44DEA /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = DEB192AB308AFE6100B44DEA /* Alamofire */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		DE3C86783084D13E00799787 /* ZayGamingReborn.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ZayGamingReborn.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DEC0A1B2C3D4E5F600000001 /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Shared.xcconfig; path = Config/Shared.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -27,6 +29,7 @@
 			isa = PBXFrameworksBuildPhase;
 			files = (
 				DE3C86943084D85100799787 /* CachedAsyncImage in Frameworks */,
+				DEB192AC308AFE6100B44DEA /* Alamofire in Frameworks */,
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -35,6 +38,7 @@
 		DE3C866F3084D13E00799787 = {
 			isa = PBXGroup;
 			children = (
+				DEC0A1B2C3D4E5F600000001 /* Shared.xcconfig */,
 				DE3C867A3084D13E00799787 /* ZayGamingReborn */,
 				DE3C86793084D13E00799787 /* Products */,
 			);
@@ -67,6 +71,7 @@
 			name = ZayGamingReborn;
 			packageProductDependencies = (
 				DE3C86933084D85100799787 /* CachedAsyncImage */,
+				DEB192AB308AFE6100B44DEA /* Alamofire */,
 			);
 			productName = ZayGamingReborn;
 			productReference = DE3C86783084D13E00799787 /* ZayGamingReborn.app */;
@@ -98,6 +103,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				DE3C86923084D85100799787 /* XCRemoteSwiftPackageReference "swiftui-cached-async-image" */,
+				DEB192AA308AFE6100B44DEA /* XCRemoteSwiftPackageReference "Alamofire" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = DE3C86793084D13E00799787 /* Products */;
@@ -128,6 +134,7 @@
 /* Begin XCBuildConfiguration section */
 		DE3C86813084D13F00799787 /* Debug configuration for PBXProject "ZayGamingReborn" */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = DEC0A1B2C3D4E5F600000001 /* Shared.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -192,6 +199,7 @@
 		};
 		DE3C86823084D13F00799787 /* Release configuration for PBXProject "ZayGamingReborn" */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = DEC0A1B2C3D4E5F600000001 /* Shared.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -257,6 +265,7 @@
 				DEVELOPMENT_TEAM = 42HM85KMZ2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -289,6 +298,7 @@
 				DEVELOPMENT_TEAM = 42HM85KMZ2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -341,6 +351,14 @@
 				version = 2.1.1;
 			};
 		};
+		DEB192AA308AFE6100B44DEA /* XCRemoteSwiftPackageReference "Alamofire" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Alamofire/Alamofire";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.12.2;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -348,6 +366,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = DE3C86923084D85100799787 /* XCRemoteSwiftPackageReference "swiftui-cached-async-image" */;
 			productName = CachedAsyncImage;
+		};
+		DEB192AB308AFE6100B44DEA /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DEB192AA308AFE6100B44DEA /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
