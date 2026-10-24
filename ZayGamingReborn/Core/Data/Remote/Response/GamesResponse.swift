@@ -21,8 +21,8 @@ nonisolated struct GameResponse: Decodable {
   
   let id: Int?
   let name: String?
-  let released: Date?
-  let backgroundImage: URL?
+  let released: String?
+  let backgroundImage: String?
   let rating: Double?
   
   enum CodingKeys: String, CodingKey {
@@ -31,26 +31,6 @@ nonisolated struct GameResponse: Decodable {
     case released
     case backgroundImage = "background_image"
     case rating
-  }
-  
-  init(from decoder: any Decoder) throws {
-    let container = try decoder.container(keyedBy: CodingKeys.self)
-    self.id = try container.decodeIfPresent(Int.self, forKey: .id)
-    self.name = try container.decodeIfPresent(String.self, forKey: .name)
-    
-    if let dateString = try container.decodeIfPresent(String.self, forKey: .released) {
-      self.released = try? Date(dateString, strategy: Date.ISO8601FormatStyle().year().month().day())
-    } else {
-      self.released = nil
-    }
-    
-    if let path =  try container.decodeIfPresent(String.self, forKey: .backgroundImage) {
-      self.backgroundImage = URL(string: path)
-    } else {
-      self.backgroundImage = nil
-    }
-    
-    self.rating = try container.decodeIfPresent(Double.self, forKey: .rating)
   }
   
 }
