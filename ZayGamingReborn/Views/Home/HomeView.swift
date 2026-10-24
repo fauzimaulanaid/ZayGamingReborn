@@ -31,6 +31,9 @@ struct HomeView: View {
         }
       }
       .onAppear { viewModel.send(.onAppear) }
+      .navigationDestination(for: GameModel.self) { game in
+        GameDetailView(game: game)
+      }
   }
 
   @ViewBuilder
@@ -63,7 +66,10 @@ struct HomeView: View {
     ScrollView {
       LazyVStack(spacing: 16) {
         ForEach(games) { game in
-          GameRow(game: game)
+          NavigationLink(value: game) {
+            GameRow(game: game)
+          }
+          .buttonStyle(.plain)
         }
       }
       .padding(.horizontal, 16)
