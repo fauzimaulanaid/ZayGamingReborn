@@ -7,12 +7,12 @@
 
 import Foundation
 
-struct GameModel: Hashable, Identifiable {
+nonisolated struct GameModel: Hashable, Identifiable {
   
   let id: Int
   let posterUrl: String
   let gameTitle: String
-  let releaseDate: String
-  let ratingText: String
+  let releaseDate: Date?
+  let rating: Double?
   
 }

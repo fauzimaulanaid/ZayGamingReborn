@@ -31,12 +31,14 @@ struct GameRow: View {
           .foregroundStyle(.yellow)
           .padding(.leading, Metrics.starLeading)
           .layoutPriority(1)
+          .accessibilityHidden(true)
 
         Text(game.ratingText)
           .font(.subheadline)
           .fixedSize(horizontal: true, vertical: false)
           .padding(.leading, Metrics.ratingLeading)
           .layoutPriority(1)
+          .accessibilityLabel(game.ratingAccessibilityLabel)
       }
 
       info
@@ -55,22 +57,30 @@ private extension GameRow {
       .aspectRatio(Metrics.posterSize.width / Metrics.posterSize.height, contentMode: .fit)
       .frame(maxWidth: Metrics.posterSize.width)
       .overlay {
-        CachedAsyncImage(url: URL(string: game.posterUrl)) { phase in
-          switch phase {
-          case .success(let image):
-            image
-              .resizable()
-              .scaledToFill()
-          case .failure:
-            Image(systemName: "photo")
-              .font(.title)
-              .foregroundStyle(.secondary)
-          default:
-            ProgressView()
+        if let url = game.posterURL {
+          CachedAsyncImage(url: url) { phase in
+            switch phase {
+            case .success(let image):
+              image
+                .resizable()
+                .scaledToFill()
+            case .failure:
+              posterPlaceholder
+            default:
+              ProgressView()
+            }
           }
+        } else {
+          posterPlaceholder
         }
       }
       .clipShape(RoundedRectangle(cornerRadius: Metrics.cornerRadius))
+  }
+
+  var posterPlaceholder: some View {
+    Image(systemName: "photo")
+      .font(.title)
+      .foregroundStyle(.secondary)
   }
 
   var info: some View {
@@ -79,7 +89,7 @@ private extension GameRow {
         .font(.title2.bold())
         .lineLimit(1)
 
-      Text(game.releaseDate)
+      Text(game.releaseDateText)
         .font(.body)
     }
   }
@@ -98,14 +108,26 @@ extension View {
 
 }
 
-#Preview {
+#Preview("With Poster") {
   GameRow(
     game: GameModel(
       id: 1,
       posterUrl: "https://media.rawg.io/media/games/20a/20aa03a10cda45239fe22d035c0ebe64.jpg",
       gameTitle: "Grand Theft Auto",
-      releaseDate: "Released on 12/09/2025",
-      ratingText: "4.9/5.0"
+      releaseDate: Date(timeIntervalSince1970: 1_757_635_200),
+      rating: 4.9
+    )
+  )
+}
+
+#Preview("No Poster") {
+  GameRow(
+    game: GameModel(
+      id: 2,
+      posterUrl: "",
+      gameTitle: "Game Without Poster",
+      releaseDate: nil,
+      rating: nil
     )
   )
 }

@@ -10,7 +10,11 @@ import UIKit
 
 struct ContentView: View {
 
-  @State private var homeViewModel = HomeViewModel()
+  @State private var homeViewModel: HomeViewModel
+
+  init() {
+    _homeViewModel = State(initialValue: HomeViewModel(homeUseCase: Injection().provideHome()))
+  }
 
   var body: some View {
     TabView {
