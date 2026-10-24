@@ -57,7 +57,7 @@ private extension GameRow {
       .aspectRatio(Metrics.posterSize.width / Metrics.posterSize.height, contentMode: .fit)
       .frame(maxWidth: Metrics.posterSize.width)
       .overlay {
-        if let url = URL(string: game.posterUrl) {
+        if let url = game.posterURL {
           CachedAsyncImage(url: url) { phase in
             switch phase {
             case .success(let image):

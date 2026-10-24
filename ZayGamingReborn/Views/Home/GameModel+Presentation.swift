@@ -25,6 +25,16 @@ extension GameModel {
     return String(localized: "Released on \(releaseDate.formatted(Self.releaseDateStyle))")
   }
 
+  var posterURL: URL? {
+    guard !posterUrl.isEmpty, var components = URLComponents(string: posterUrl) else { return nil }
+    if components.path.hasPrefix("/media/"),
+       !components.path.hasPrefix("/media/resize/"),
+       !components.path.hasPrefix("/media/crop/") {
+      components.path = "/media/resize/640/-/" + components.path.dropFirst("/media/".count)
+    }
+    return components.url
+  }
+
   var ratingText: String {
     guard let rating else { return String(localized: "Not Rated") }
     return String(localized: "\(rating.formatted(Self.ratingStyle))/5.0")
