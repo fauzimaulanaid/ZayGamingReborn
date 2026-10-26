@@ -13,6 +13,7 @@ struct HomeView: View {
   @Environment(\.openURL) private var openURL
 
   let viewModel: HomeViewModel
+  let makeDetailViewModel: (GameModel) -> GameDetailViewModel
 
   private static let githubURL = URL(string: "https://github.com/fauzimaulanaid")!
 
@@ -32,7 +33,7 @@ struct HomeView: View {
       }
       .onAppear { viewModel.send(.onAppear) }
       .navigationDestination(for: GameModel.self) { game in
-        GameDetailView(game: game)
+        GameDetailView(viewModel: makeDetailViewModel(game))
       }
   }
 
@@ -149,10 +150,24 @@ private struct PreviewHomeUseCase: HomeUseCase {
 
 }
 
+private struct PreviewHomeDetailUseCase: DetailUseCase {
+
+  func getGameDetail(gameId id: Int) -> AnyPublisher<GameDetailModel, Error> {
+    Empty(completeImmediately: false)
+      .eraseToAnyPublisher()
+  }
+
+}
+
 @MainActor
 private func previewHomeView(_ mode: PreviewHomeUseCase.Mode) -> some View {
   NavigationStack {
-    HomeView(viewModel: HomeViewModel(homeUseCase: PreviewHomeUseCase(mode: mode)))
+    HomeView(
+      viewModel: HomeViewModel(homeUseCase: PreviewHomeUseCase(mode: mode)),
+      makeDetailViewModel: { game in
+        GameDetailViewModel(game: game, detailUseCase: PreviewHomeDetailUseCase())
+      }
+    )
   }
 }
 

@@ -7,7 +7,7 @@
 
 import Foundation
 
-nonisolated struct GameDetailModel: Identifiable {
+nonisolated struct GameDetailModel: Equatable, Identifiable {
   
   let id: Int
   let description: String

@@ -11,16 +11,24 @@ import UIKit
 struct ContentView: View {
 
   @State private var homeViewModel: HomeViewModel
+  private let detailUseCase: DetailUseCase
 
   init() {
-    _homeViewModel = State(initialValue: HomeViewModel(homeUseCase: Injection().provideHome()))
+    let injection = Injection()
+    _homeViewModel = State(initialValue: HomeViewModel(homeUseCase: injection.provideHome()))
+    detailUseCase = injection.provideDetail()
   }
 
   var body: some View {
     TabView {
       Tab {
         NavigationStack {
-          HomeView(viewModel: homeViewModel)
+          HomeView(
+            viewModel: homeViewModel,
+            makeDetailViewModel: { game in
+              GameDetailViewModel(game: game, detailUseCase: detailUseCase)
+            }
+          )
         }
       } label: {
         tabLabel("Games", icon: TabIcon.games)
