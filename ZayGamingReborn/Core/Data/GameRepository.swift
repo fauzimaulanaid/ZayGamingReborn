@@ -13,7 +13,7 @@ protocol GameRepositoryProtocol {
   
   func getGames() -> AnyPublisher<[GameModel], Error>
   
-  func getGameDetail(gameId id: Int) -> AnyPublisher<GameResponse, Error>
+  func getGameDetail(gameId id: Int) -> AnyPublisher<GameDetailModel, Error>
   
 }
 
@@ -41,8 +41,10 @@ extension GameRepository: GameRepositoryProtocol {
       .eraseToAnyPublisher()
   }
   
-  func getGameDetail(gameId id: Int) -> AnyPublisher<GameResponse, any Error> {
+  func getGameDetail(gameId id: Int) -> AnyPublisher<GameDetailModel, any Error> {
     return self.remote.getGameDetail(gameId: id)
+      .map { GameMapper.mapGameDetailResponseToDomain(input: $0) }
+      .eraseToAnyPublisher()
   }
   
 }

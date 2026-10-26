@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import CachedAsyncImage
 
 struct GameRow: View {
 
@@ -25,7 +24,9 @@ struct GameRow: View {
   var body: some View {
     VStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
       HStack(spacing: 0) {
-        poster
+        PosterImage(url: game.posterURL, cornerRadius: Metrics.cornerRadius)
+          .aspectRatio(Metrics.posterSize.width / Metrics.posterSize.height, contentMode: .fit)
+          .frame(maxWidth: Metrics.posterSize.width)
 
         Image(systemName: "star.fill")
           .foregroundStyle(.yellow)
@@ -51,37 +52,6 @@ struct GameRow: View {
 }
 
 private extension GameRow {
-
-  var poster: some View {
-    Color(.tertiarySystemFill)
-      .aspectRatio(Metrics.posterSize.width / Metrics.posterSize.height, contentMode: .fit)
-      .frame(maxWidth: Metrics.posterSize.width)
-      .overlay {
-        if let url = game.posterURL {
-          CachedAsyncImage(url: url) { phase in
-            switch phase {
-            case .success(let image):
-              image
-                .resizable()
-                .scaledToFill()
-            case .failure:
-              posterPlaceholder
-            default:
-              ProgressView()
-            }
-          }
-        } else {
-          posterPlaceholder
-        }
-      }
-      .clipShape(RoundedRectangle(cornerRadius: Metrics.cornerRadius))
-  }
-
-  var posterPlaceholder: some View {
-    Image(systemName: "photo")
-      .font(.title)
-      .foregroundStyle(.secondary)
-  }
 
   var info: some View {
     VStack(alignment: .leading, spacing: Metrics.textSpacing) {

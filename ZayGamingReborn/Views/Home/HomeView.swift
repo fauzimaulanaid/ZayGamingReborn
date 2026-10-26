@@ -13,6 +13,7 @@ struct HomeView: View {
   @Environment(\.openURL) private var openURL
 
   let viewModel: HomeViewModel
+  let makeDetailViewModel: (GameModel) -> GameDetailViewModel
 
   private static let githubURL = URL(string: "https://github.com/fauzimaulanaid")!
 
@@ -31,6 +32,9 @@ struct HomeView: View {
         }
       }
       .onAppear { viewModel.send(.onAppear) }
+      .navigationDestination(for: GameModel.self) { game in
+        GameDetailView(viewModel: makeDetailViewModel(game))
+      }
   }
 
   @ViewBuilder
@@ -63,7 +67,10 @@ struct HomeView: View {
     ScrollView {
       LazyVStack(spacing: 16) {
         ForEach(games) { game in
-          GameRow(game: game)
+          NavigationLink(value: game) {
+            GameRow(game: game)
+          }
+          .buttonStyle(.plain)
         }
       }
       .padding(.horizontal, 16)
@@ -143,10 +150,24 @@ private struct PreviewHomeUseCase: HomeUseCase {
 
 }
 
+private struct PreviewHomeDetailUseCase: DetailUseCase {
+
+  func getGameDetail(gameId id: Int) -> AnyPublisher<GameDetailModel, Error> {
+    Empty(completeImmediately: false)
+      .eraseToAnyPublisher()
+  }
+
+}
+
 @MainActor
 private func previewHomeView(_ mode: PreviewHomeUseCase.Mode) -> some View {
   NavigationStack {
-    HomeView(viewModel: HomeViewModel(homeUseCase: PreviewHomeUseCase(mode: mode)))
+    HomeView(
+      viewModel: HomeViewModel(homeUseCase: PreviewHomeUseCase(mode: mode)),
+      makeDetailViewModel: { game in
+        GameDetailViewModel(game: game, detailUseCase: PreviewHomeDetailUseCase())
+      }
+    )
   }
 }
 

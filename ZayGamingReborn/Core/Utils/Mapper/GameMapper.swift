@@ -26,6 +26,25 @@ nonisolated final class GameMapper {
       )
     }
   }
+  
+  static func mapGameDetailResponseToDomain(
+    input gameDetailResponse: GameDetailResponse
+  ) -> GameDetailModel {
+    return GameDetailModel(
+      id: gameDetailResponse.id,
+      description: gameDetailResponse.description ?? "-",
+      website: gameDetailResponse.website ?? "-",
+      publishers: joinedNames(gameDetailResponse.publishers),
+      genres: joinedNames(gameDetailResponse.genres)
+    )
+  }
+
+  private static func joinedNames(_ items: [NamedResponse]?) -> String {
+    let names = (items ?? [])
+      .compactMap(\.name)
+      .filter { !$0.isEmpty }
+    return names.isEmpty ? "-" : names.joined(separator: ", ")
+  }
 
   private static func parseReleaseDate(_ text: String) -> Date? {
     try? Date(text, strategy: Date.ISO8601FormatStyle().year().month().day())

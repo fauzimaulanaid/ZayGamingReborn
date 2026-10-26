@@ -13,7 +13,7 @@ protocol RemoteDataSourceProtocol: AnyObject {
   
   func getGames() -> AnyPublisher<[GameResponse], Error>
   
-  func getGameDetail(gameId id: Int) -> AnyPublisher<GameResponse, Error>
+  func getGameDetail(gameId id: Int) -> AnyPublisher<GameDetailResponse, Error>
   
 }
 
@@ -49,12 +49,12 @@ extension RemoteDataSource: RemoteDataSourceProtocol {
     }.eraseToAnyPublisher()
   }
   
-  func getGameDetail(gameId id: Int) -> AnyPublisher<GameResponse, any Error> {
-    return Future<GameResponse, Error> { completion in
+  func getGameDetail(gameId id: Int) -> AnyPublisher<GameDetailResponse, any Error> {
+    return Future<GameDetailResponse, Error> { completion in
       if let url = Endpoints.Gets.gameDetail(id: id).url {
         AF.request(url)
           .validate()
-          .responseDecodable(of: GameResponse.self) { response in
+          .responseDecodable(of: GameDetailResponse.self) { response in
             switch response.result {
             case .success(let value):
               completion(.success(value))
