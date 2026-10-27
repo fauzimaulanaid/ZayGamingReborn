@@ -2,7 +2,7 @@
 //  GameRepositoryProtocol.swift
 //  ZayGamingReborn
 //
-//  Created by Muhammad Fauzi Maulana on 28/10/26.
+//  Created by Muhammad Fauzi Maulana on 27/10/26.
 //
 
 import Foundation
