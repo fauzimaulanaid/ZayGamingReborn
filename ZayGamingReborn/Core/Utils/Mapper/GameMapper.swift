@@ -38,6 +38,32 @@ nonisolated final class GameMapper {
       genres: joinedNames(gameDetailResponse.genres)
     )
   }
+  
+  static func mapFavoriteGamesEntitiesToDomain(
+    input gamesEntities: [FavoriteGameEntity]
+  ) -> [GameModel] {
+    return gamesEntities.map { result in
+      GameModel(
+        id: result.id,
+        posterUrl: result.posterUrl,
+        gameTitle: result.gameTitle,
+        releaseDate: result.releaseDate,
+        rating: result.rating
+      )
+    }
+  }
+  
+  static func mapGameDomainToEntity(
+    input gameDomain: GameModel
+  ) -> FavoriteGameEntity {
+    return FavoriteGameEntity(
+      id: gameDomain.id,
+      gameTitle: gameDomain.gameTitle,
+      posterUrl: gameDomain.posterUrl,
+      releaseDate: gameDomain.releaseDate,
+      rating: gameDomain.rating
+    )
+  }
 
   private static func joinedNames(_ items: [NamedResponse]?) -> String {
     let names = (items ?? [])

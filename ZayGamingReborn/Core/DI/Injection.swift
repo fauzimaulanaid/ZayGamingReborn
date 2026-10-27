@@ -6,12 +6,15 @@
 //
 
 import Foundation
+import RealmSwift
 
 final class Injection: NSObject {
-  
+
   private func provideRepository() -> GameRepositoryProtocol {
+    let realm = try? Realm()
+    let locale: LocaleDataSource = LocaleDataSource.sharedInstance(realm)
     let remote: RemoteDataSource = RemoteDataSource.sharedInstance
-    return GameRepository.sharedInstance(remote)
+    return GameRepository.sharedInstance(remote, locale)
   }
   
   func provideHome() -> HomeUseCase {
@@ -22,6 +25,11 @@ final class Injection: NSObject {
   func provideDetail() -> DetailUseCase {
     let repository = provideRepository()
     return DetailInteractor(repository: repository)
+  }
+
+  func provideFavorite() -> FavoriteUseCase {
+    let repository = provideRepository()
+    return FavoriteInteractor(repository: repository)
   }
   
 }

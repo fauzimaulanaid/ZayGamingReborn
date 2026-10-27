@@ -8,12 +8,15 @@
 import SwiftUI
 import Combine
 
+private nonisolated struct FavoriteRoute: Hashable {}
+
 struct HomeView: View {
 
   @Environment(\.openURL) private var openURL
 
   let viewModel: HomeViewModel
   let makeDetailViewModel: (GameModel) -> GameDetailViewModel
+  let makeFavoriteViewModel: () -> FavoriteGameViewModel
 
   private static let githubURL = URL(string: "https://github.com/fauzimaulanaid")!
 
@@ -26,14 +29,17 @@ struct HomeView: View {
       .toolbar {
         ToolbarItemGroup(placement: .topBarTrailing) {
           Button("Open Github", systemImage: "globe", action: openGithub)
-          // TODO: enable once FavoriteView exists
-          Button("Navigate to Favorite", systemImage: "heart.fill", action: navigateToFavorite)
-            .disabled(true)
+          NavigationLink(value: FavoriteRoute()) {
+            Label("Navigate to Favorite", systemImage: "heart.fill")
+          }
         }
       }
       .onAppear { viewModel.send(.onAppear) }
       .navigationDestination(for: GameModel.self) { game in
         GameDetailView(viewModel: makeDetailViewModel(game))
+      }
+      .navigationDestination(for: FavoriteRoute.self) { _ in
+        FavoriteGameView(viewModel: makeFavoriteViewModel())
       }
   }
 
@@ -80,10 +86,6 @@ struct HomeView: View {
 
   private func openGithub() {
     openURL(Self.githubURL)
-  }
-
-  private func navigateToFavorite() {
-    // TODO: push FavoriteView
   }
 
 }
@@ -157,6 +159,24 @@ private struct PreviewHomeDetailUseCase: DetailUseCase {
       .eraseToAnyPublisher()
   }
 
+  func addGameToFavorite(_ game: GameModel) -> AnyPublisher<Bool, Error> {
+    Just(true)
+      .setFailureType(to: Error.self)
+      .eraseToAnyPublisher()
+  }
+
+  func deleteGameFromFavorite(gameId id: Int) -> AnyPublisher<Bool, Error> {
+    Just(true)
+      .setFailureType(to: Error.self)
+      .eraseToAnyPublisher()
+  }
+
+  func isGameFavorite(gameId id: Int) -> AnyPublisher<Bool, Error> {
+    Just(false)
+      .setFailureType(to: Error.self)
+      .eraseToAnyPublisher()
+  }
+
 }
 
 @MainActor
@@ -166,6 +186,9 @@ private func previewHomeView(_ mode: PreviewHomeUseCase.Mode) -> some View {
       viewModel: HomeViewModel(homeUseCase: PreviewHomeUseCase(mode: mode)),
       makeDetailViewModel: { game in
         GameDetailViewModel(game: game, detailUseCase: PreviewHomeDetailUseCase())
+      },
+      makeFavoriteViewModel: {
+        FavoriteGameViewModel(favoriteUseCase: PreviewFavoriteUseCase(mode: .games))
       }
     )
   }

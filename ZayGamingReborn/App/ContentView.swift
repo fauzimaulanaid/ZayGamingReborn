@@ -12,11 +12,13 @@ struct ContentView: View {
 
   @State private var homeViewModel: HomeViewModel
   private let detailUseCase: DetailUseCase
+  private let favoriteUseCase: FavoriteUseCase
 
   init() {
     let injection = Injection()
     _homeViewModel = State(initialValue: HomeViewModel(homeUseCase: injection.provideHome()))
     detailUseCase = injection.provideDetail()
+    favoriteUseCase = injection.provideFavorite()
   }
 
   var body: some View {
@@ -27,6 +29,9 @@ struct ContentView: View {
             viewModel: homeViewModel,
             makeDetailViewModel: { game in
               GameDetailViewModel(game: game, detailUseCase: detailUseCase)
+            },
+            makeFavoriteViewModel: {
+              FavoriteGameViewModel(favoriteUseCase: favoriteUseCase)
             }
           )
         }

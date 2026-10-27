@@ -11,7 +11,13 @@ import Combine
 protocol DetailUseCase {
   
   func getGameDetail(gameId id: Int) -> AnyPublisher<GameDetailModel, Error>
-  
+
+  func addGameToFavorite(_ game: GameModel) -> AnyPublisher<Bool, Error>
+
+  func deleteGameFromFavorite(gameId id: Int) -> AnyPublisher<Bool, Error>
+
+  func isGameFavorite(gameId id: Int) -> AnyPublisher<Bool, Error>
+
 }
 
 final class DetailInteractor: DetailUseCase {
@@ -25,5 +31,17 @@ final class DetailInteractor: DetailUseCase {
   func getGameDetail(gameId id: Int) -> AnyPublisher<GameDetailModel, any Error> {
     return repository.getGameDetail(gameId: id)
   }
-  
+
+  func addGameToFavorite(_ game: GameModel) -> AnyPublisher<Bool, any Error> {
+    return repository.addGameToFavorite(game)
+  }
+
+  func deleteGameFromFavorite(gameId id: Int) -> AnyPublisher<Bool, any Error> {
+    return repository.deleteGameFromFavorite(gameId: id)
+  }
+
+  func isGameFavorite(gameId id: Int) -> AnyPublisher<Bool, any Error> {
+    return repository.isGameFavorite(gameId: id)
+  }
+
 }

@@ -14,21 +14,31 @@ protocol GameRepositoryProtocol {
   func getGames() -> AnyPublisher<[GameModel], Error>
   
   func getGameDetail(gameId id: Int) -> AnyPublisher<GameDetailModel, Error>
-  
+
+  func getFavoriteGames() -> AnyPublisher<[GameModel], Error>
+
+  func addGameToFavorite(_ game: GameModel) -> AnyPublisher<Bool, Error>
+
+  func deleteGameFromFavorite(gameId id: Int) -> AnyPublisher<Bool, Error>
+
+  func isGameFavorite(gameId id: Int) -> AnyPublisher<Bool, Error>
+
 }
 
 final class GameRepository: NSObject {
   
-  typealias GameInstance = (RemoteDataSource) -> GameRepository
+  typealias GameInstance = (RemoteDataSource, LocaleDataSource) -> GameRepository
   
   fileprivate let remote: RemoteDataSource
+  fileprivate let locale: LocaleDataSource
   
-  init(remote: RemoteDataSource) {
+  init(remote: RemoteDataSource, locale: LocaleDataSource) {
     self.remote = remote
+    self.locale = locale
   }
   
-  static let sharedInstance: GameInstance = { remoteRepo in
-    return GameRepository(remote: remoteRepo)
+  static let sharedInstance: GameInstance = { remoteRepo, localeRepo in
+    return GameRepository(remote: remoteRepo, locale: localeRepo)
   }
   
 }
@@ -46,5 +56,23 @@ extension GameRepository: GameRepositoryProtocol {
       .map { GameMapper.mapGameDetailResponseToDomain(input: $0) }
       .eraseToAnyPublisher()
   }
-  
+
+  func getFavoriteGames() -> AnyPublisher<[GameModel], any Error> {
+    return self.locale.getFavoriteGames()
+      .map { GameMapper.mapFavoriteGamesEntitiesToDomain(input: $0) }
+      .eraseToAnyPublisher()
+  }
+
+  func addGameToFavorite(_ game: GameModel) -> AnyPublisher<Bool, any Error> {
+    return self.locale.addGameToFavorite(GameMapper.mapGameDomainToEntity(input: game))
+  }
+
+  func deleteGameFromFavorite(gameId id: Int) -> AnyPublisher<Bool, any Error> {
+    return self.locale.deleteGameFromFavorite(gameId: id)
+  }
+
+  func isGameFavorite(gameId id: Int) -> AnyPublisher<Bool, any Error> {
+    return self.locale.isGameFavorite(gameId: id)
+  }
+
 }
