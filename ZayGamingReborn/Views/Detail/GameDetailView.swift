@@ -42,6 +42,7 @@ struct GameDetailView: View {
       Label(title, systemImage: isFavorite ? "heart.fill" : "heart")
         .labelStyle(.iconOnly)
     }
+    .tint(.pink)
   }
 
   private func header(for game: GameModel) -> some View {
@@ -87,7 +88,7 @@ struct GameDetailView: View {
       }
       .padding(.top, 16)
     default:
-      ProgressView()
+      ProgressView("Loading game detail…")
         .controlSize(.large)
         .frame(maxWidth: .infinity)
         .padding(.top, 32)
