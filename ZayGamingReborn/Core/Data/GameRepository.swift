@@ -8,23 +8,6 @@
 import Foundation
 import Combine
 
-
-protocol GameRepositoryProtocol {
-  
-  func getGames() -> AnyPublisher<[GameModel], Error>
-  
-  func getGameDetail(gameId id: Int) -> AnyPublisher<GameDetailModel, Error>
-
-  func getFavoriteGames() -> AnyPublisher<[GameModel], Error>
-
-  func addGameToFavorite(_ game: GameModel) -> AnyPublisher<Bool, Error>
-
-  func deleteGameFromFavorite(gameId id: Int) -> AnyPublisher<Bool, Error>
-
-  func isGameFavorite(gameId id: Int) -> AnyPublisher<Bool, Error>
-
-}
-
 final class GameRepository: NSObject {
   
   typealias GameInstance = (RemoteDataSource, LocaleDataSource) -> GameRepository
