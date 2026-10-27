@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		DE1EC5B9309052E50029254D /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = DE1EC5B8309052E50029254D /* RealmSwift */; };
 		DE3C86943084D85100799787 /* CachedAsyncImage in Frameworks */ = {isa = PBXBuildFile; productRef = DE3C86933084D85100799787 /* CachedAsyncImage */; };
 		DEB192AC308AFE6100B44DEA /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = DEB192AB308AFE6100B44DEA /* Alamofire */; };
 /* End PBXBuildFile section */
@@ -28,6 +29,7 @@
 		DE3C86753084D13E00799787 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				DE1EC5B9309052E50029254D /* RealmSwift in Frameworks */,
 				DE3C86943084D85100799787 /* CachedAsyncImage in Frameworks */,
 				DEB192AC308AFE6100B44DEA /* Alamofire in Frameworks */,
 			);
@@ -72,6 +74,7 @@
 			packageProductDependencies = (
 				DE3C86933084D85100799787 /* CachedAsyncImage */,
 				DEB192AB308AFE6100B44DEA /* Alamofire */,
+				DE1EC5B8309052E50029254D /* RealmSwift */,
 			);
 			productName = ZayGamingReborn;
 			productReference = DE3C86783084D13E00799787 /* ZayGamingReborn.app */;
@@ -104,6 +107,7 @@
 			packageReferences = (
 				DE3C86923084D85100799787 /* XCRemoteSwiftPackageReference "swiftui-cached-async-image" */,
 				DEB192AA308AFE6100B44DEA /* XCRemoteSwiftPackageReference "Alamofire" */,
+				DE1EC5B7309052E50029254D /* XCRemoteSwiftPackageReference "realm-swift" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = DE3C86793084D13E00799787 /* Products */;
@@ -343,6 +347,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		DE1EC5B7309052E50029254D /* XCRemoteSwiftPackageReference "realm-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/realm/realm-swift";
+			requirement = {
+				kind = exactVersion;
+				version = 20.0.6;
+			};
+		};
 		DE3C86923084D85100799787 /* XCRemoteSwiftPackageReference "swiftui-cached-async-image" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/lorenzofiamingo/swiftui-cached-async-image";
@@ -362,6 +374,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		DE1EC5B8309052E50029254D /* RealmSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DE1EC5B7309052E50029254D /* XCRemoteSwiftPackageReference "realm-swift" */;
+			productName = RealmSwift;
+		};
 		DE3C86933084D85100799787 /* CachedAsyncImage */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = DE3C86923084D85100799787 /* XCRemoteSwiftPackageReference "swiftui-cached-async-image" */;
