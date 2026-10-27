@@ -157,6 +157,24 @@ private struct PreviewHomeDetailUseCase: DetailUseCase {
       .eraseToAnyPublisher()
   }
 
+  func addGameToFavorite(_ game: GameModel) -> AnyPublisher<Bool, Error> {
+    Just(true)
+      .setFailureType(to: Error.self)
+      .eraseToAnyPublisher()
+  }
+
+  func deleteGameFromFavorite(gameId id: Int) -> AnyPublisher<Bool, Error> {
+    Just(true)
+      .setFailureType(to: Error.self)
+      .eraseToAnyPublisher()
+  }
+
+  func isGameFavorite(gameId id: Int) -> AnyPublisher<Bool, Error> {
+    Just(false)
+      .setFailureType(to: Error.self)
+      .eraseToAnyPublisher()
+  }
+
 }
 
 @MainActor

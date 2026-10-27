@@ -20,6 +20,7 @@ nonisolated struct GameDetailState: Equatable {
   let game: GameModel
   var detail: GameDetailModel?
   var phase: Phase = .idle
+  var isFavorite = false
 
 }
 
@@ -27,7 +28,9 @@ nonisolated enum GameDetailAction {
 
   case onAppear
   case retryTapped
+  case favoriteTapped
 
+  case favoriteChanged(Bool)
   case detailLoaded(GameDetailModel)
   case loadingFailed(String)
   case loadingCompleted
@@ -41,6 +44,7 @@ final class GameDetailViewModel {
   @ObservationIgnored private let detailUseCase: DetailUseCase
 
   @ObservationIgnored private var cancellable: AnyCancellable?
+  @ObservationIgnored private var favoriteCancellable: AnyCancellable?
 
   private(set) var state: GameDetailState
 
@@ -54,6 +58,10 @@ final class GameDetailViewModel {
     state = Self.reduce(state, action)
     if prevPhase != .loading && state.phase == .loading {
       loadDetail()
+      loadFavoriteStatus()
+    }
+    if case .favoriteTapped = action {
+      toggleFavorite()
     }
   }
 
@@ -68,6 +76,10 @@ final class GameDetailViewModel {
       if state.phase != .loading {
         newState.phase = .loading
       }
+    case .favoriteTapped:
+      break
+    case .favoriteChanged(let isFavorite):
+      newState.isFavorite = isFavorite
     case .detailLoaded(let detail):
       newState.detail = detail
       newState.phase = .loaded
@@ -95,6 +107,30 @@ private extension GameDetailViewModel {
         }
       }, receiveValue: { [weak self] detail in
         self?.send(.detailLoaded(detail))
+      })
+  }
+
+  func loadFavoriteStatus() {
+    favoriteCancellable = detailUseCase.isGameFavorite(gameId: state.game.id)
+      .receive(on: DispatchQueue.main)
+      .sink(receiveCompletion: { _ in },
+            receiveValue: { [weak self] isFavorite in
+        self?.send(.favoriteChanged(isFavorite))
+      })
+  }
+
+  func toggleFavorite() {
+    let willBeFavorite = !state.isFavorite
+    let result = willBeFavorite
+      ? detailUseCase.addGameToFavorite(state.game)
+      : detailUseCase.deleteGameFromFavorite(gameId: state.game.id)
+    favoriteCancellable = result
+      .receive(on: DispatchQueue.main)
+      .sink(receiveCompletion: { _ in },
+            receiveValue: { [weak self] succeeded in
+        if succeeded {
+          self?.send(.favoriteChanged(willBeFavorite))
+        }
       })
   }
 

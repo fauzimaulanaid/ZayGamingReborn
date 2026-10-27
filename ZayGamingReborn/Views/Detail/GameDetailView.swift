@@ -29,6 +29,19 @@ struct GameDetailView: View {
     }
     .onAppear { viewModel.send(.onAppear) }
     .hidesTabBar()
+    .toolbar {
+      ToolbarItem(placement: .primaryAction) {
+        favoriteButton(isFavorite: state.isFavorite)
+      }
+    }
+  }
+
+  private func favoriteButton(isFavorite: Bool) -> some View {
+    let title: LocalizedStringKey = isFavorite ? "Remove from Favorites" : "Add to Favorites"
+    return Button { viewModel.send(.favoriteTapped) } label: {
+      Label(title, systemImage: isFavorite ? "heart.fill" : "heart")
+        .labelStyle(.iconOnly)
+    }
   }
 
   private func header(for game: GameModel) -> some View {
@@ -140,6 +153,24 @@ private struct PreviewDetailUseCase: DetailUseCase {
       Empty(completeImmediately: false)
         .eraseToAnyPublisher()
     }
+  }
+
+  func addGameToFavorite(_ game: GameModel) -> AnyPublisher<Bool, Error> {
+    Just(true)
+      .setFailureType(to: Error.self)
+      .eraseToAnyPublisher()
+  }
+
+  func deleteGameFromFavorite(gameId id: Int) -> AnyPublisher<Bool, Error> {
+    Just(true)
+      .setFailureType(to: Error.self)
+      .eraseToAnyPublisher()
+  }
+
+  func isGameFavorite(gameId id: Int) -> AnyPublisher<Bool, Error> {
+    Just(false)
+      .setFailureType(to: Error.self)
+      .eraseToAnyPublisher()
   }
 
 }
