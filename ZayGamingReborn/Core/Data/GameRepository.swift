@@ -10,12 +10,12 @@ import Combine
 
 final class GameRepository: NSObject {
   
-  typealias GameInstance = (RemoteDataSource, LocaleDataSource) -> GameRepository
+  typealias GameInstance = (RemoteDataSourceProtocol, LocaleDataSourceProtocol) -> GameRepository
   
-  fileprivate let remote: RemoteDataSource
-  fileprivate let locale: LocaleDataSource
+  fileprivate let remote: RemoteDataSourceProtocol
+  fileprivate let locale: LocaleDataSourceProtocol
   
-  init(remote: RemoteDataSource, locale: LocaleDataSource) {
+  init(remote: RemoteDataSourceProtocol, locale: LocaleDataSourceProtocol) {
     self.remote = remote
     self.locale = locale
   }

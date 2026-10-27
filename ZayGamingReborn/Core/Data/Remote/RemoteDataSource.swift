@@ -19,7 +19,12 @@ protocol RemoteDataSourceProtocol: AnyObject {
 
 final class RemoteDataSource: NSObject {
   
-  private override init() {}
+  private let session: Session
+  
+  init(session: Session = .default) {
+    self.session = session
+    super.init()
+  }
   
   static let sharedInstance: RemoteDataSource = RemoteDataSource()
   
@@ -30,7 +35,7 @@ extension RemoteDataSource: RemoteDataSourceProtocol {
   func getGames() -> AnyPublisher<[GameResponse], any Error> {
     return Future<[GameResponse], Error> { completion in
       if let url = Endpoints.Gets.games.url {
-        AF.request(url)
+        self.session.request(url)
           .validate()
           .responseDecodable(of: GamesResponse.self) { response in
             switch response.result {
@@ -52,7 +57,7 @@ extension RemoteDataSource: RemoteDataSourceProtocol {
   func getGameDetail(gameId id: Int) -> AnyPublisher<GameDetailResponse, any Error> {
     return Future<GameDetailResponse, Error> { completion in
       if let url = Endpoints.Gets.gameDetail(id: id).url {
-        AF.request(url)
+        self.session.request(url)
           .validate()
           .responseDecodable(of: GameDetailResponse.self) { response in
             switch response.result {
