@@ -7,6 +7,7 @@
 
 import SwiftUI
 import Combine
+import Core
 
 private nonisolated struct FavoriteRoute: Hashable {}
 

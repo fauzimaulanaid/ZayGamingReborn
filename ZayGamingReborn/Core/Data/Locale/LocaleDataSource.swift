@@ -8,6 +8,7 @@
 import Foundation
 import RealmSwift
 import Combine
+import Core
 
 protocol LocaleDataSourceProtocol: AnyObject {
   
@@ -99,10 +100,4 @@ extension LocaleDataSource: LocaleDataSourceProtocol {
     }.eraseToAnyPublisher()
   }
 
-}
-
-extension Results {
-  func toArray<T>(ofType: T.Type) -> [T] {
-    return compactMap { $0 as? T }
-  }
 }
