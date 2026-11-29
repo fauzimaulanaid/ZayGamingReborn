@@ -9,7 +9,9 @@
 /* Begin PBXBuildFile section */
 		DE1EC5B9309052E50029254D /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = DE1EC5B8309052E50029254D /* RealmSwift */; };
 		DE3C86943084D85100799787 /* CachedAsyncImage in Frameworks */ = {isa = PBXBuildFile; productRef = DE3C86933084D85100799787 /* CachedAsyncImage */; };
+		DE65E7C330BBE1CF0039D3B1 /* Core in Frameworks */ = {isa = PBXBuildFile; productRef = DE65E7C230BBE1CF0039D3B1 /* Core */; };
 		DEB192AC308AFE6100B44DEA /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = DEB192AB308AFE6100B44DEA /* Alamofire */; };
+		DEC4886E30B6657800D791FB /* Core in Frameworks */ = {isa = PBXBuildFile; productRef = DEC4886D30B6657800D791FB /* Core */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -30,7 +32,9 @@
 			isa = PBXFrameworksBuildPhase;
 			files = (
 				DE1EC5B9309052E50029254D /* RealmSwift in Frameworks */,
+				DEC4886E30B6657800D791FB /* Core in Frameworks */,
 				DE3C86943084D85100799787 /* CachedAsyncImage in Frameworks */,
+				DE65E7C330BBE1CF0039D3B1 /* Core in Frameworks */,
 				DEB192AC308AFE6100B44DEA /* Alamofire in Frameworks */,
 			);
 		};
@@ -75,6 +79,8 @@
 				DE3C86933084D85100799787 /* CachedAsyncImage */,
 				DEB192AB308AFE6100B44DEA /* Alamofire */,
 				DE1EC5B8309052E50029254D /* RealmSwift */,
+				DEC4886D30B6657800D791FB /* Core */,
+				DE65E7C230BBE1CF0039D3B1 /* Core */,
 			);
 			productName = ZayGamingReborn;
 			productReference = DE3C86783084D13E00799787 /* ZayGamingReborn.app */;
@@ -108,6 +114,7 @@
 				DE3C86923084D85100799787 /* XCRemoteSwiftPackageReference "swiftui-cached-async-image" */,
 				DEB192AA308AFE6100B44DEA /* XCRemoteSwiftPackageReference "Alamofire" */,
 				DE1EC5B7309052E50029254D /* XCRemoteSwiftPackageReference "realm-swift" */,
+				DE65E7C130BBE1CF0039D3B1 /* XCLocalSwiftPackageReference "Modules/Core" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = DE3C86793084D13E00799787 /* Products */;
@@ -348,6 +355,13 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		DE65E7C130BBE1CF0039D3B1 /* XCLocalSwiftPackageReference "Modules/Core" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Modules/Core;
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		DE1EC5B7309052E50029254D /* XCRemoteSwiftPackageReference "realm-swift" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -386,10 +400,18 @@
 			package = DE3C86923084D85100799787 /* XCRemoteSwiftPackageReference "swiftui-cached-async-image" */;
 			productName = CachedAsyncImage;
 		};
+		DE65E7C230BBE1CF0039D3B1 /* Core */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Core;
+		};
 		DEB192AB308AFE6100B44DEA /* Alamofire */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = DEB192AA308AFE6100B44DEA /* XCRemoteSwiftPackageReference "Alamofire" */;
 			productName = Alamofire;
+		};
+		DEC4886D30B6657800D791FB /* Core */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Core;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

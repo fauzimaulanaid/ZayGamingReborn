@@ -1,15 +1,15 @@
 //
 //  APIConfig.swift
-//  ZayGamingReborn
+//  Core
 //
-//  Created by Muhammad Fauzi Maulana on 23/10/26.
+//  Created by Muhammad Fauzi Maulana on 29/11/26.
 //
 
 import Foundation
 
-enum APIConfig {
+public enum APIConfig {
 
-  static let key: String = {
+  public static let key: String = {
     guard let key = Bundle.main.object(forInfoDictionaryKey: "RAWGAPIKey") as? String, !key.isEmpty else {
       assertionFailure("Missing RAWG API key.")
       return ""

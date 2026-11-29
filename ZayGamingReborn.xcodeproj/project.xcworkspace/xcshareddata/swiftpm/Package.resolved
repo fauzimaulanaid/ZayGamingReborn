@@ -1,5 +1,5 @@
 {
-  "originHash" : "7fed6376dedb48ad4cae26844da6ff2e34caa7be85c0ebecf7ad0e36a0025f31",
+  "originHash" : "c0ecb2d6e924b9fcad773d519aba64b07c67d8b140a0a1e2181397b08ca8d9c6",
   "pins" : [
     {
       "identity" : "alamofire",
@@ -15,17 +15,17 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/realm/realm-core.git",
       "state" : {
-        "revision" : "b4192c46305570577c4d08df790fddec5ab3aa04",
-        "version" : "20.1.5"
+        "revision" : "cccb3ca9e26ec452a29f2f0d4050d1e38b8a3d43",
+        "version" : "14.14.0"
       }
     },
     {
       "identity" : "realm-swift",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/realm/realm-swift",
+      "location" : "https://github.com/realm/realm-swift.git",
       "state" : {
-        "revision" : "a40ced79265b644a896e393b0f3a37e7916e7de3",
-        "version" : "20.0.6"
+        "branch" : "master",
+        "revision" : "c22f9303d446fc3c044e4c151ed19597464b6bd7"
       }
     },
     {
