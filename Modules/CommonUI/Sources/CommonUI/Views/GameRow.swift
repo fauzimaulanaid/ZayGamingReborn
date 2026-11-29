@@ -1,13 +1,13 @@
 //
 //  GameRow.swift
-//  ZayGamingReborn
+//  CommonUI
 //
 //  Created by Muhammad Fauzi Maulana on 18/10/26.
 //
 
 import SwiftUI
 
-struct GameRow: View {
+public struct GameRow: View {
 
   private enum Metrics {
     static let cornerRadius: CGFloat = 14
@@ -19,9 +19,13 @@ struct GameRow: View {
     static let ratingLeading: CGFloat = 4
   }
 
-  let game: GameModel
+  public let game: GameModel
 
-  var body: some View {
+  public init(game: GameModel) {
+    self.game = game
+  }
+
+  public var body: some View {
     VStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
       HStack(spacing: 0) {
         PosterImage(url: game.posterURL, cornerRadius: Metrics.cornerRadius)
@@ -66,7 +70,7 @@ private extension GameRow {
 
 }
 
-extension View {
+public extension View {
 
   func cardBackground(cornerRadius: CGFloat) -> some View {
     background(
@@ -76,28 +80,4 @@ extension View {
     )
   }
 
-}
-
-#Preview("With Poster") {
-  GameRow(
-    game: GameModel(
-      id: 1,
-      posterUrl: "https://media.rawg.io/media/games/20a/20aa03a10cda45239fe22d035c0ebe64.jpg",
-      gameTitle: "Grand Theft Auto",
-      releaseDate: Date(timeIntervalSince1970: 1_757_635_200),
-      rating: 4.9
-    )
-  )
-}
-
-#Preview("No Poster") {
-  GameRow(
-    game: GameModel(
-      id: 2,
-      posterUrl: "",
-      gameTitle: "Game Without Poster",
-      releaseDate: nil,
-      rating: nil
-    )
-  )
 }

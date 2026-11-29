@@ -1,13 +1,13 @@
 //
 //  GameModel+Presentation.swift
-//  ZayGamingReborn
+//  CommonUI
 //
 //  Created by Muhammad Fauzi Maulana on 24/10/26.
 //
 
 import Foundation
 
-extension GameModel {
+public extension GameModel {
 
   private static let ratingStyle = FloatingPointFormatStyle<Double>.number
     .precision(.fractionLength(2))

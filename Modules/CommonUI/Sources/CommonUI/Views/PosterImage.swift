@@ -1,6 +1,6 @@
 //
 //  PosterImage.swift
-//  ZayGamingReborn
+//  CommonUI
 //
 //  Created by Muhammad Fauzi Maulana on 24/10/26.
 //
@@ -8,12 +8,17 @@
 import SwiftUI
 import CachedAsyncImage
 
-struct PosterImage: View {
+public struct PosterImage: View {
 
-  let url: URL?
-  var cornerRadius: CGFloat = 14
+  public let url: URL?
+  public var cornerRadius: CGFloat
 
-  var body: some View {
+  public init(url: URL?, cornerRadius: CGFloat = 14) {
+    self.url = url
+    self.cornerRadius = cornerRadius
+  }
+
+  public var body: some View {
     Color(.tertiarySystemFill)
       .overlay { content }
       .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
@@ -46,16 +51,4 @@ struct PosterImage: View {
       .accessibilityHidden(true)
   }
 
-}
-
-#Preview("Poster") {
-  PosterImage(url: URL(string: "https://media.rawg.io/media/resize/640/-/games/20a/20aa03a10cda45239fe22d035c0ebe64.jpg"))
-    .frame(height: 175)
-    .padding()
-}
-
-#Preview("No URL") {
-  PosterImage(url: nil)
-    .frame(height: 175)
-    .padding()
 }
