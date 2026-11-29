@@ -1,6 +1,6 @@
 //
 //  FavoriteGameView.swift
-//  ZayGamingReborn
+//  Favorite
 //
 //  Created by Muhammad Fauzi Maulana on 27/10/26.
 //
@@ -8,16 +8,17 @@
 import SwiftUI
 import Combine
 import Core
+import CommonUI
 
-struct FavoriteGameView: View {
+public struct FavoriteGameView: View {
 
   @State private var viewModel: FavoriteGameViewModel
 
-  init(viewModel: FavoriteGameViewModel) {
+  public init(viewModel: FavoriteGameViewModel) {
     _viewModel = State(initialValue: viewModel)
   }
 
-  var body: some View {
+  public var body: some View {
     content
       .frame(maxWidth: .infinity, maxHeight: .infinity)
       .background(Color(.systemGroupedBackground))
@@ -78,82 +79,3 @@ struct FavoriteGameView: View {
   }
 
 }
-
-#if DEBUG
-struct PreviewFavoriteUseCase: FavoriteUseCase {
-
-  enum Mode {
-    case games
-    case empty
-    case failure
-  }
-
-  let mode: Mode
-
-  func getFavoriteGames() -> AnyPublisher<[GameModel], Error> {
-    switch mode {
-    case .games:
-      Just(Self.sampleGames)
-        .setFailureType(to: Error.self)
-        .eraseToAnyPublisher()
-    case .empty:
-      Just([])
-        .setFailureType(to: Error.self)
-        .eraseToAnyPublisher()
-    case .failure:
-      Fail(error: DatabaseError.invalidInstance)
-        .eraseToAnyPublisher()
-    }
-  }
-
-  func deleteGameFromFavorite(gameId id: Int) -> AnyPublisher<Bool, Error> {
-    Just(true)
-      .setFailureType(to: Error.self)
-      .eraseToAnyPublisher()
-  }
-
-  private static let samplePoster = "https://media.rawg.io/media/games/20a/20aa03a10cda45239fe22d035c0ebe64.jpg"
-
-  private static let sampleGames = [
-    GameModel(
-      id: 1,
-      posterUrl: samplePoster,
-      gameTitle: "Grand Theft Auto V",
-      releaseDate: Date(timeIntervalSince1970: 1_379_376_000),
-      rating: 4.47
-    ),
-    GameModel(
-      id: 2,
-      posterUrl: samplePoster,
-      gameTitle: "The Witcher 3: Wild Hunt",
-      releaseDate: Date(timeIntervalSince1970: 1_431_907_200),
-      rating: 4.64
-    )
-  ]
-
-}
-
-@MainActor
-private func previewFavoriteGameView(_ mode: PreviewFavoriteUseCase.Mode) -> some View {
-  NavigationStack {
-    FavoriteGameView(
-      viewModel: FavoriteGameViewModel(favoriteUseCase: PreviewFavoriteUseCase(mode: mode))
-    )
-    .navigationDestination(for: GameModel.self) { game in
-      Text(game.gameTitle)
-    }
-  }
-}
-
-#Preview("Games") {
-  previewFavoriteGameView(.games)
-}
-
-#Preview("Empty") {
-  previewFavoriteGameView(.empty)
-}
-
-#Preview("Failed") {
-  previewFavoriteGameView(.failure)
-}
-#endif

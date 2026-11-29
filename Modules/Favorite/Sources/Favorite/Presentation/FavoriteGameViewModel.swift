@@ -1,28 +1,34 @@
 //
 //  FavoriteGameViewModel.swift
-//  ZayGamingReborn
+//  Favorite
 //
 //  Created by Muhammad Fauzi Maulana on 27/10/26.
 //
 
 import Foundation
 import Combine
+import CommonUI
 
-nonisolated struct FavoriteGameState: Equatable {
+public nonisolated struct FavoriteGameState: Equatable {
 
-  enum Phase: Equatable {
+  public enum Phase: Equatable {
     case idle
     case loading
     case loaded
     case failed(String)
   }
 
-  var games: [GameModel] = []
-  var phase: Phase = .idle
+  public var games: [GameModel] = []
+  public var phase: Phase = .idle
+
+  public init(games: [GameModel] = [], phase: Phase = .idle) {
+    self.games = games
+    self.phase = phase
+  }
 
 }
 
-nonisolated enum FavoriteGameAction {
+public nonisolated enum FavoriteGameAction {
 
   case onAppear
   case retryTapped
@@ -37,20 +43,20 @@ nonisolated enum FavoriteGameAction {
 
 @MainActor
 @Observable
-final class FavoriteGameViewModel {
+public final class FavoriteGameViewModel {
 
   @ObservationIgnored private let favoriteUseCase: FavoriteUseCase
 
   @ObservationIgnored private var cancellable: AnyCancellable?
   @ObservationIgnored private var deleteCancellable: AnyCancellable?
 
-  private(set) var state = FavoriteGameState()
+  public private(set) var state = FavoriteGameState()
 
-  init(favoriteUseCase: FavoriteUseCase) {
+  public init(favoriteUseCase: FavoriteUseCase) {
     self.favoriteUseCase = favoriteUseCase
   }
 
-  func send(_ action: FavoriteGameAction) {
+  public func send(_ action: FavoriteGameAction) {
     let prevPhase = state.phase
     state = Self.reduce(state, action)
     if prevPhase != .loading && state.phase == .loading {
@@ -61,7 +67,7 @@ final class FavoriteGameViewModel {
     }
   }
 
-  nonisolated static func reduce(_ state: FavoriteGameState, _ action: FavoriteGameAction) -> FavoriteGameState {
+  public nonisolated static func reduce(_ state: FavoriteGameState, _ action: FavoriteGameAction) -> FavoriteGameState {
     var newState = state
     switch action {
     case .onAppear, .retryTapped:

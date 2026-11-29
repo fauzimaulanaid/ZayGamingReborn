@@ -1,23 +1,22 @@
 //
 //  FavoriteGameEntity.swift
-//  ZayGamingReborn
+//  Favorite
 //
 //  Created by Muhammad Fauzi Maulana on 27/10/26.
 //
 
 import Foundation
-import Realm
 import RealmSwift
 
-nonisolated class FavoriteGameEntity: Object {
-  
-  @Persisted(primaryKey: true) var id: Int = 0
-  @Persisted var gameTitle: String = ""
-  @Persisted var posterUrl: String = ""
-  @Persisted var releaseDate: Date?
-  @Persisted var rating: Double?
+public nonisolated class FavoriteGameEntity: Object {
 
-  convenience init(
+  @Persisted(primaryKey: true) public var id: Int = 0
+  @Persisted public var gameTitle: String = ""
+  @Persisted public var posterUrl: String = ""
+  @Persisted public var releaseDate: Date?
+  @Persisted public var rating: Double?
+
+  public convenience init(
     id: Int,
     gameTitle: String,
     posterUrl: String,
