@@ -7,31 +7,27 @@
 
 import SwiftUI
 import UIKit
+import CommonUI
+import Home
+import Detail
+import Favorite
+import About
 
 struct ContentView: View {
 
-  @State private var homeViewModel: HomeViewModel
-  private let detailUseCase: DetailUseCase
-  private let favoriteUseCase: FavoriteUseCase
-
-  init() {
-    let injection = Injection()
-    _homeViewModel = State(initialValue: HomeViewModel(homeUseCase: injection.provideHome()))
-    detailUseCase = injection.provideDetail()
-    favoriteUseCase = injection.provideFavorite()
-  }
+  private let injection = Injection()
 
   var body: some View {
     TabView {
       Tab {
         NavigationStack {
           HomeView(
-            viewModel: homeViewModel,
-            makeDetailViewModel: { game in
-              GameDetailViewModel(game: game, detailUseCase: detailUseCase)
+            viewModel: injection.provideHomeViewModel(),
+            makeDetailView: { game in
+              GameDetailView(viewModel: injection.provideDetailViewModel(game: game))
             },
-            makeFavoriteViewModel: {
-              FavoriteGameViewModel(favoriteUseCase: favoriteUseCase)
+            makeFavoriteView: {
+              FavoriteGameView(viewModel: injection.provideFavoriteViewModel())
             }
           )
         }
