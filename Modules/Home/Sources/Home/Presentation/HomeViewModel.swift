@@ -1,61 +1,67 @@
 //
 //  HomeViewModel.swift
-//  ZayGamingReborn
+//  Home
 //
 //  Created by Muhammad Fauzi Maulana on 18/10/26.
 //
 
 import Foundation
 import Combine
+import CommonUI
 
-nonisolated struct HomeState: Equatable {
-  
-  enum Phase: Equatable {
+public nonisolated struct HomeState: Equatable {
+
+  public enum Phase: Equatable {
     case idle
     case loading
     case loaded
     case failed(String)
   }
 
-  var games: [GameModel] = []
-  var phase: Phase = .idle
+  public var games: [GameModel] = []
+  public var phase: Phase = .idle
+
+  public init(games: [GameModel] = [], phase: Phase = .idle) {
+    self.games = games
+    self.phase = phase
+  }
 
 }
 
-nonisolated enum HomeAction {
-  
+public nonisolated enum HomeAction {
+
   case onAppear
   case retryTapped
-  
+
   case gamesLoaded([GameModel])
   case loadingFailed(String)
   case loadingCompleted
-  
+
 }
 
 @MainActor
 @Observable
-final class HomeViewModel {
-  
+public final class HomeViewModel {
+
   @ObservationIgnored private let homeUseCase: HomeUseCase
-  
+
   @ObservationIgnored private var cancellable: AnyCancellable?
-  
-  private(set) var state = HomeState()
-  
-  init(homeUseCase: HomeUseCase) {
+
+  public private(set) var state = HomeState()
+
+  public init(homeUseCase: HomeUseCase) {
     self.homeUseCase = homeUseCase
   }
 
-  func send(_ action: HomeAction) {
+  public func send(_ action: HomeAction) {
     let prevPhase = state.phase
     state = Self.reduce(state, action)
     if prevPhase != .loading && state.phase == .loading {
       loadGames()
     }
   }
-  
-  nonisolated static func reduce(_ state: HomeState, _ action: HomeAction) -> HomeState {
+
+  public nonisolated static func reduce(_ state: HomeState, _ action: HomeAction) -> HomeState {
     var newState = state
     switch action {
     case .onAppear:
@@ -78,11 +84,11 @@ final class HomeViewModel {
     }
     return newState
   }
-  
+
 }
 
 private extension HomeViewModel {
-  
+
   func loadGames() {
     cancellable = homeUseCase.getGames()
       .receive(on: DispatchQueue.main)
@@ -95,5 +101,5 @@ private extension HomeViewModel {
         self?.send(.gamesLoaded(games))
       })
   }
-  
+
 }
