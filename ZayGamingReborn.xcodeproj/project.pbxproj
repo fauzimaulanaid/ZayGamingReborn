@@ -7,11 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		DE1EC5B9309052E50029254D /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = DE1EC5B8309052E50029254D /* RealmSwift */; };
 		DE3C86943084D85100799787 /* CachedAsyncImage in Frameworks */ = {isa = PBXBuildFile; productRef = DE3C86933084D85100799787 /* CachedAsyncImage */; };
 		DE65E7C330BBE1CF0039D3B1 /* Core in Frameworks */ = {isa = PBXBuildFile; productRef = DE65E7C230BBE1CF0039D3B1 /* Core */; };
 		DEB192AC308AFE6100B44DEA /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = DEB192AB308AFE6100B44DEA /* Alamofire */; };
 		DEC4886E30B6657800D791FB /* Core in Frameworks */ = {isa = PBXBuildFile; productRef = DEC4886D30B6657800D791FB /* Core */; };
+		DEDE1AE130BC087A0076855C /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = DEDE1AE030BC087A0076855C /* RealmSwift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -31,10 +31,10 @@
 		DE3C86753084D13E00799787 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
-				DE1EC5B9309052E50029254D /* RealmSwift in Frameworks */,
 				DEC4886E30B6657800D791FB /* Core in Frameworks */,
 				DE3C86943084D85100799787 /* CachedAsyncImage in Frameworks */,
 				DE65E7C330BBE1CF0039D3B1 /* Core in Frameworks */,
+				DEDE1AE130BC087A0076855C /* RealmSwift in Frameworks */,
 				DEB192AC308AFE6100B44DEA /* Alamofire in Frameworks */,
 			);
 		};
@@ -78,9 +78,9 @@
 			packageProductDependencies = (
 				DE3C86933084D85100799787 /* CachedAsyncImage */,
 				DEB192AB308AFE6100B44DEA /* Alamofire */,
-				DE1EC5B8309052E50029254D /* RealmSwift */,
 				DEC4886D30B6657800D791FB /* Core */,
 				DE65E7C230BBE1CF0039D3B1 /* Core */,
+				DEDE1AE030BC087A0076855C /* RealmSwift */,
 			);
 			productName = ZayGamingReborn;
 			productReference = DE3C86783084D13E00799787 /* ZayGamingReborn.app */;
@@ -113,8 +113,8 @@
 			packageReferences = (
 				DE3C86923084D85100799787 /* XCRemoteSwiftPackageReference "swiftui-cached-async-image" */,
 				DEB192AA308AFE6100B44DEA /* XCRemoteSwiftPackageReference "Alamofire" */,
-				DE1EC5B7309052E50029254D /* XCRemoteSwiftPackageReference "realm-swift" */,
 				DE65E7C130BBE1CF0039D3B1 /* XCLocalSwiftPackageReference "Modules/Core" */,
+				DEDE1ADF30BC087A0076855C /* XCRemoteSwiftPackageReference "realm-swift" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = DE3C86793084D13E00799787 /* Products */;
@@ -363,14 +363,6 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		DE1EC5B7309052E50029254D /* XCRemoteSwiftPackageReference "realm-swift" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/realm/realm-swift";
-			requirement = {
-				kind = exactVersion;
-				version = 20.0.6;
-			};
-		};
 		DE3C86923084D85100799787 /* XCRemoteSwiftPackageReference "swiftui-cached-async-image" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/lorenzofiamingo/swiftui-cached-async-image";
@@ -387,14 +379,17 @@
 				minimumVersion = 5.12.2;
 			};
 		};
+		DEDE1ADF30BC087A0076855C /* XCRemoteSwiftPackageReference "realm-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/realm/realm-swift";
+			requirement = {
+				kind = exactVersion;
+				version = 20.0.6;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		DE1EC5B8309052E50029254D /* RealmSwift */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = DE1EC5B7309052E50029254D /* XCRemoteSwiftPackageReference "realm-swift" */;
-			productName = RealmSwift;
-		};
 		DE3C86933084D85100799787 /* CachedAsyncImage */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = DE3C86923084D85100799787 /* XCRemoteSwiftPackageReference "swiftui-cached-async-image" */;
@@ -412,6 +407,11 @@
 		DEC4886D30B6657800D791FB /* Core */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = Core;
+		};
+		DEDE1AE030BC087A0076855C /* RealmSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DEDE1ADF30BC087A0076855C /* XCRemoteSwiftPackageReference "realm-swift" */;
+			productName = RealmSwift;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

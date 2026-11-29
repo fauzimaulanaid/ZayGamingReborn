@@ -8,6 +8,7 @@
 import Foundation
 import Alamofire
 import Combine
+import Core
 
 protocol RemoteDataSourceProtocol: AnyObject {
   
