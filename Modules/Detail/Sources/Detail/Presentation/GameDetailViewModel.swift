@@ -1,30 +1,43 @@
 //
 //  GameDetailViewModel.swift
-//  ZayGamingReborn
+//  Detail
 //
 //  Created by Muhammad Fauzi Maulana on 26/10/26.
 //
 
 import Foundation
 import Combine
+import CommonUI
 
-nonisolated struct GameDetailState: Equatable {
+public nonisolated struct GameDetailState: Equatable {
 
-  enum Phase: Equatable {
+  public enum Phase: Equatable {
     case idle
     case loading
     case loaded
     case failed(String)
   }
 
-  let game: GameModel
-  var detail: GameDetailModel?
-  var phase: Phase = .idle
-  var isFavorite = false
+  public let game: GameModel
+  public var detail: GameDetailModel?
+  public var phase: Phase = .idle
+  public var isFavorite = false
+
+  public init(
+    game: GameModel,
+    detail: GameDetailModel? = nil,
+    phase: Phase = .idle,
+    isFavorite: Bool = false
+  ) {
+    self.game = game
+    self.detail = detail
+    self.phase = phase
+    self.isFavorite = isFavorite
+  }
 
 }
 
-nonisolated enum GameDetailAction {
+public nonisolated enum GameDetailAction {
 
   case onAppear
   case retryTapped
@@ -39,21 +52,21 @@ nonisolated enum GameDetailAction {
 
 @MainActor
 @Observable
-final class GameDetailViewModel {
+public final class GameDetailViewModel {
 
   @ObservationIgnored private let detailUseCase: DetailUseCase
 
   @ObservationIgnored private var cancellable: AnyCancellable?
   @ObservationIgnored private var favoriteCancellable: AnyCancellable?
 
-  private(set) var state: GameDetailState
+  public private(set) var state: GameDetailState
 
-  init(game: GameModel, detailUseCase: DetailUseCase) {
+  public init(game: GameModel, detailUseCase: DetailUseCase) {
     self.state = GameDetailState(game: game)
     self.detailUseCase = detailUseCase
   }
 
-  func send(_ action: GameDetailAction) {
+  public func send(_ action: GameDetailAction) {
     let prevPhase = state.phase
     state = Self.reduce(state, action)
     if prevPhase != .loading && state.phase == .loading {
@@ -65,7 +78,7 @@ final class GameDetailViewModel {
     }
   }
 
-  nonisolated static func reduce(_ state: GameDetailState, _ action: GameDetailAction) -> GameDetailState {
+  public nonisolated static func reduce(_ state: GameDetailState, _ action: GameDetailAction) -> GameDetailState {
     var newState = state
     switch action {
     case .onAppear:

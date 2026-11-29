@@ -1,6 +1,6 @@
 //
 //  GameDetailView.swift
-//  ZayGamingReborn
+//  Detail
 //
 //  Created by Muhammad Fauzi Maulana on 24/10/26.
 //
@@ -8,16 +8,17 @@
 import SwiftUI
 import Combine
 import Core
+import CommonUI
 
-struct GameDetailView: View {
+public struct GameDetailView: View {
 
   @State private var viewModel: GameDetailViewModel
 
-  init(viewModel: GameDetailViewModel) {
+  public init(viewModel: GameDetailViewModel) {
     _viewModel = State(initialValue: viewModel)
   }
 
-  var body: some View {
+  public var body: some View {
     let state = viewModel.state
     ScrollView {
       VStack(alignment: .leading, spacing: 0) {
@@ -123,7 +124,7 @@ struct GameDetailView: View {
 }
 
 #if DEBUG
-private struct PreviewDetailUseCase: DetailUseCase {
+private final class PreviewDetailUseCase: DetailUseCase {
 
   enum Mode {
     case loaded
@@ -132,6 +133,10 @@ private struct PreviewDetailUseCase: DetailUseCase {
   }
 
   let mode: Mode
+
+  init(mode: Mode) {
+    self.mode = mode
+  }
 
   func getGameDetail(gameId id: Int) -> AnyPublisher<GameDetailModel, Error> {
     switch mode {
