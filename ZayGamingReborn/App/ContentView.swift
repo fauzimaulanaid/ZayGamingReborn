@@ -33,7 +33,12 @@ struct ContentView: View {
               GameDetailView(viewModel: injection.provideDetailViewModel(game: game))
             },
             makeFavoriteView: {
-              FavoriteGameView(viewModel: injection.provideFavoriteViewModel())
+              FavoriteGameView(
+                viewModel: injection.provideFavoriteViewModel(),
+                makeDetailView: { game in
+                  GameDetailView(viewModel: injection.provideDetailViewModel(game: game))
+                }
+              )
             }
           )
         }

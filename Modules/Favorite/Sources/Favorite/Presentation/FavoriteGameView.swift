@@ -10,12 +10,17 @@ import Combine
 import Core
 import CommonUI
 
-public struct FavoriteGameView: View {
+public struct FavoriteGameView<DetailContent: View>: View {
 
   @State private var viewModel: FavoriteGameViewModel
+  private let makeDetailView: (GameModel) -> DetailContent
 
-  public init(viewModel: FavoriteGameViewModel) {
+  public init(
+    viewModel: FavoriteGameViewModel,
+    @ViewBuilder makeDetailView: @escaping (GameModel) -> DetailContent
+  ) {
     _viewModel = State(initialValue: viewModel)
+    self.makeDetailView = makeDetailView
   }
 
   public var body: some View {
@@ -57,7 +62,9 @@ public struct FavoriteGameView: View {
   private func gameList(_ games: [GameModel]) -> some View {
     List {
       ForEach(games) { game in
-        NavigationLink(value: game) {
+        NavigationLink {
+          makeDetailView(game)
+        } label: {
           GameRow(game: game)
         }
         .buttonStyle(.plain)

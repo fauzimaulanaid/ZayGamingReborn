@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import Combine
 import RealmSwift
 import Core
 import CommonUI
@@ -35,9 +36,33 @@ final class Injection: NSObject {
   func provideDetailViewModel(game: GameModel) -> GameDetailViewModel {
     let locale = FavoriteLocaleDataSource(realm: realm)
     let favoriteRepo = FavoriteRepository(locale: locale)
-    let detailRepo = GameDetailRepository(favoriteRepository: favoriteRepo)
+    let detailRepo = GameDetailRepository(
+      favoriteRepository: FavoriteRepositoryAdapter(repository: favoriteRepo)
+    )
     let interactor = DetailInteractor(repository: detailRepo)
     return GameDetailViewModel(game: game, detailUseCase: interactor)
+  }
+
+}
+
+private final class FavoriteRepositoryAdapter: GameFavoriteRepository {
+
+  private let repository: FavoriteRepositoryProtocol
+
+  init(repository: FavoriteRepositoryProtocol) {
+    self.repository = repository
+  }
+
+  func addGameToFavorite(_ game: GameModel) -> AnyPublisher<Bool, Error> {
+    repository.addGameToFavorite(game)
+  }
+
+  func deleteGameFromFavorite(gameId id: Int) -> AnyPublisher<Bool, Error> {
+    repository.deleteGameFromFavorite(gameId: id)
+  }
+
+  func isGameFavorite(gameId id: Int) -> AnyPublisher<Bool, Error> {
+    repository.isGameFavorite(gameId: id)
   }
 
 }

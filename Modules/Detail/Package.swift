@@ -14,7 +14,6 @@ let package = Package(
   dependencies: [
     .package(path: "../Core"),
     .package(path: "../CommonUI"),
-    .package(path: "../Favorite"),
     .package(url: "https://github.com/Alamofire/Alamofire.git", .upToNextMajor(from: "5.12.2"))
   ],
   targets: [
@@ -23,7 +22,6 @@ let package = Package(
       dependencies: [
         "Core",
         "CommonUI",
-        "Favorite",
         "Alamofire"
       ],
       swiftSettings: [

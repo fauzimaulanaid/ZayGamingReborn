@@ -19,7 +19,10 @@ public protocol FavoriteRepositoryProtocol: AnyObject {
 
 }
 
-public final class FavoriteRepository: FavoriteRepositoryProtocol {
+public final class FavoriteRepository: FavoriteRepositoryProtocol, Repository {
+
+  public typealias Request = Any
+  public typealias Response = [GameModel]
 
   private let locale: FavoriteLocaleDataSourceProtocol
   private let transformer: FavoriteGameTransformer
@@ -30,6 +33,10 @@ public final class FavoriteRepository: FavoriteRepositoryProtocol {
   ) {
     self.locale = locale
     self.transformer = transformer
+  }
+
+  public func execute(request: Any?) -> AnyPublisher<[GameModel], Error> {
+    getFavoriteGames()
   }
 
   public func getFavoriteGames() -> AnyPublisher<[GameModel], Error> {

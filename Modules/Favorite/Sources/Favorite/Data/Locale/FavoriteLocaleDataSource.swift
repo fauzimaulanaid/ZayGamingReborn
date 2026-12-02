@@ -19,7 +19,10 @@ public protocol FavoriteLocaleDataSourceProtocol: AnyObject {
 
 }
 
-public final class FavoriteLocaleDataSource: NSObject, FavoriteLocaleDataSourceProtocol {
+public final class FavoriteLocaleDataSource: NSObject, LocaleDataSource, FavoriteLocaleDataSourceProtocol {
+
+  public typealias Request = Any
+  public typealias Response = FavoriteGameEntity
 
   private let realm: Realm?
 
@@ -28,7 +31,7 @@ public final class FavoriteLocaleDataSource: NSObject, FavoriteLocaleDataSourceP
     super.init()
   }
 
-  public func getFavoriteGames() -> AnyPublisher<[FavoriteGameEntity], Error> {
+  public func list(request: Any?) -> AnyPublisher<[FavoriteGameEntity], Error> {
     Future<[FavoriteGameEntity], Error> { completion in
       guard let realm = self.realm else {
         completion(.failure(DatabaseError.invalidInstance))
@@ -41,7 +44,7 @@ public final class FavoriteLocaleDataSource: NSObject, FavoriteLocaleDataSourceP
     .eraseToAnyPublisher()
   }
 
-  public func addGameToFavorite(_ favoriteGame: FavoriteGameEntity) -> AnyPublisher<Bool, Error> {
+  public func add(entities: [FavoriteGameEntity]) -> AnyPublisher<Bool, Error> {
     Future<Bool, Error> { completion in
       guard let realm = self.realm else {
         completion(.failure(DatabaseError.invalidInstance))
@@ -50,7 +53,9 @@ public final class FavoriteLocaleDataSource: NSObject, FavoriteLocaleDataSourceP
 
       do {
         try realm.write {
-          realm.add(favoriteGame, update: .all)
+          for entity in entities {
+            realm.add(entity, update: .all)
+          }
           completion(.success(true))
         }
       } catch {
@@ -60,7 +65,28 @@ public final class FavoriteLocaleDataSource: NSObject, FavoriteLocaleDataSourceP
     .eraseToAnyPublisher()
   }
 
-  public func deleteGameFromFavorite(gameId id: Int) -> AnyPublisher<Bool, Error> {
+  public func get(id: Int) -> AnyPublisher<FavoriteGameEntity, Error> {
+    Future<FavoriteGameEntity, Error> { completion in
+      guard let realm = self.realm else {
+        completion(.failure(DatabaseError.invalidInstance))
+        return
+      }
+
+      guard let favoriteGame = realm.object(ofType: FavoriteGameEntity.self, forPrimaryKey: id) else {
+        completion(.failure(DatabaseError.requestFailed))
+        return
+      }
+
+      completion(.success(favoriteGame))
+    }
+    .eraseToAnyPublisher()
+  }
+
+  public func update(id: Int, entity: FavoriteGameEntity) -> AnyPublisher<Bool, Error> {
+    add(entities: [entity])
+  }
+
+  public func delete(id: Int) -> AnyPublisher<Bool, Error> {
     Future<Bool, Error> { completion in
       guard let realm = self.realm else {
         completion(.failure(DatabaseError.invalidInstance))
@@ -82,6 +108,18 @@ public final class FavoriteLocaleDataSource: NSObject, FavoriteLocaleDataSourceP
       }
     }
     .eraseToAnyPublisher()
+  }
+
+  public func getFavoriteGames() -> AnyPublisher<[FavoriteGameEntity], Error> {
+    list(request: nil)
+  }
+
+  public func addGameToFavorite(_ favoriteGame: FavoriteGameEntity) -> AnyPublisher<Bool, Error> {
+    add(entities: [favoriteGame])
+  }
+
+  public func deleteGameFromFavorite(gameId id: Int) -> AnyPublisher<Bool, Error> {
+    delete(id: id)
   }
 
   public func isGameFavorite(gameId id: Int) -> AnyPublisher<Bool, Error> {

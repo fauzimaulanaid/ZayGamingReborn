@@ -16,14 +16,6 @@ public struct GameDetailTransformer: Mapper {
 
   public init() {}
 
-  public func transformResponseToEntity(response: GameDetailResponse) -> Any {
-    fatalError("Entity mapping not supported")
-  }
-
-  public func transformEntityToDomain(entity: Any) -> GameDetailModel {
-    fatalError("Entity mapping not supported")
-  }
-
   public func transformResponseToDomain(response: GameDetailResponse) -> GameDetailModel {
     GameDetailModel(
       id: response.id,
@@ -32,10 +24,6 @@ public struct GameDetailTransformer: Mapper {
       publishers: Self.joinedNames(response.publishers),
       genres: Self.joinedNames(response.genres)
     )
-  }
-
-  public func transformDomainToEntity(domain: GameDetailModel) -> Any {
-    fatalError("Entity mapping not supported")
   }
 
   private static func joinedNames(_ items: [NamedResponse]?) -> String {
