@@ -7,7 +7,6 @@
 
 import SwiftUI
 
-#if os(iOS)
 public extension View {
 
   func hidesTabBar() -> some View {
@@ -15,4 +14,3 @@ public extension View {
   }
 
 }
-#endif

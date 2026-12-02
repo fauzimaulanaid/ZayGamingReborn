@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-#if canImport(UIKit)
 import UIKit
 
 public struct JustifiedText: UIViewRepresentable {
@@ -46,4 +45,3 @@ public struct JustifiedText: UIViewRepresentable {
   JustifiedText(text: "An open world action game set in the sprawling state of San Andreas, where three criminals pull off dangerous heists while the government tries to stop them.")
     .padding(16)
 }
-#endif
