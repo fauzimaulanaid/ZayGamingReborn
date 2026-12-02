@@ -18,7 +18,7 @@ public struct HomeView<DetailContent: View, FavoriteContent: View>: View {
 
   @Environment(\.openURL) private var openURL
 
-  private let viewModel: HomeViewModel
+  @State private var viewModel: HomeViewModel
   private let makeDetailView: (GameModel) -> DetailContent
   private let makeFavoriteView: () -> FavoriteContent
 
@@ -27,7 +27,7 @@ public struct HomeView<DetailContent: View, FavoriteContent: View>: View {
     @ViewBuilder makeDetailView: @escaping (GameModel) -> DetailContent,
     @ViewBuilder makeFavoriteView: @escaping () -> FavoriteContent
   ) {
-    self.viewModel = viewModel
+    _viewModel = State(initialValue: viewModel)
     self.makeDetailView = makeDetailView
     self.makeFavoriteView = makeFavoriteView
   }

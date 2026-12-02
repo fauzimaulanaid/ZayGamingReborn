@@ -15,14 +15,20 @@ import About
 
 struct ContentView: View {
 
-  private let injection = Injection()
+  private let injection: Injection
+  @State private var homeViewModel: HomeViewModel
+
+  init(injection: Injection = Injection()) {
+    self.injection = injection
+    _homeViewModel = State(initialValue: injection.provideHomeViewModel())
+  }
 
   var body: some View {
     TabView {
       Tab {
         NavigationStack {
           HomeView(
-            viewModel: injection.provideHomeViewModel(),
+            viewModel: homeViewModel,
             makeDetailView: { game in
               GameDetailView(viewModel: injection.provideDetailViewModel(game: game))
             },
