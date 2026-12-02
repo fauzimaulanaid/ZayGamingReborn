@@ -6,30 +6,63 @@
 //
 
 import Foundation
+import Combine
 import RealmSwift
+import Core
+import CommonUI
+import Home
+import Favorite
+import Detail
 
 final class Injection: NSObject {
 
-  private func provideRepository() -> GameRepositoryProtocol {
-    let realm = try? Realm()
-    let locale: LocaleDataSource = LocaleDataSource.sharedInstance(realm)
-    let remote: RemoteDataSource = RemoteDataSource.sharedInstance
-    return GameRepository.sharedInstance(remote, locale)
-  }
-  
-  func provideHome() -> HomeUseCase {
-    let repository = provideRepository()
-    return HomeInteractor(repository: repository)
-  }
-  
-  func provideDetail() -> DetailUseCase {
-    let repository = provideRepository()
-    return DetailInteractor(repository: repository)
+  private let realm = try? Realm()
+
+  func provideHomeViewModel() -> HomeViewModel {
+    let remote = HomeRemoteDataSource()
+    let transformer = GamesTransformer()
+    let repository = HomeRepository(remoteDataSource: remote, mapper: transformer)
+    let interactor = HomeInteractor(repository: repository)
+    return HomeViewModel(homeUseCase: interactor)
   }
 
-  func provideFavorite() -> FavoriteUseCase {
-    let repository = provideRepository()
-    return FavoriteInteractor(repository: repository)
+  func provideFavoriteViewModel() -> FavoriteGameViewModel {
+    let locale = FavoriteLocaleDataSource(realm: realm)
+    let repository = FavoriteRepository(locale: locale)
+    let interactor = FavoriteInteractor(repository: repository)
+    return FavoriteGameViewModel(favoriteUseCase: interactor)
   }
-  
+
+  func provideDetailViewModel(game: GameModel) -> GameDetailViewModel {
+    let locale = FavoriteLocaleDataSource(realm: realm)
+    let favoriteRepo = FavoriteRepository(locale: locale)
+    let detailRepo = GameDetailRepository(
+      favoriteRepository: FavoriteRepositoryAdapter(repository: favoriteRepo)
+    )
+    let interactor = DetailInteractor(repository: detailRepo)
+    return GameDetailViewModel(game: game, detailUseCase: interactor)
+  }
+
+}
+
+private final class FavoriteRepositoryAdapter: GameFavoriteRepository {
+
+  private let repository: FavoriteRepositoryProtocol
+
+  init(repository: FavoriteRepositoryProtocol) {
+    self.repository = repository
+  }
+
+  func addGameToFavorite(_ game: GameModel) -> AnyPublisher<Bool, Error> {
+    repository.addGameToFavorite(game)
+  }
+
+  func deleteGameFromFavorite(gameId id: Int) -> AnyPublisher<Bool, Error> {
+    repository.deleteGameFromFavorite(gameId: id)
+  }
+
+  func isGameFavorite(gameId id: Int) -> AnyPublisher<Bool, Error> {
+    repository.isGameFavorite(gameId: id)
+  }
+
 }

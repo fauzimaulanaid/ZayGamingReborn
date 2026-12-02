@@ -7,18 +7,20 @@
 
 import SwiftUI
 import UIKit
+import CommonUI
+import Home
+import Detail
+import Favorite
+import About
 
 struct ContentView: View {
 
+  private let injection: Injection
   @State private var homeViewModel: HomeViewModel
-  private let detailUseCase: DetailUseCase
-  private let favoriteUseCase: FavoriteUseCase
 
-  init() {
-    let injection = Injection()
-    _homeViewModel = State(initialValue: HomeViewModel(homeUseCase: injection.provideHome()))
-    detailUseCase = injection.provideDetail()
-    favoriteUseCase = injection.provideFavorite()
+  init(injection: Injection = Injection()) {
+    self.injection = injection
+    _homeViewModel = State(initialValue: injection.provideHomeViewModel())
   }
 
   var body: some View {
@@ -27,11 +29,16 @@ struct ContentView: View {
         NavigationStack {
           HomeView(
             viewModel: homeViewModel,
-            makeDetailViewModel: { game in
-              GameDetailViewModel(game: game, detailUseCase: detailUseCase)
+            makeDetailView: { game in
+              GameDetailView(viewModel: injection.provideDetailViewModel(game: game))
             },
-            makeFavoriteViewModel: {
-              FavoriteGameViewModel(favoriteUseCase: favoriteUseCase)
+            makeFavoriteView: {
+              FavoriteGameView(
+                viewModel: injection.provideFavoriteViewModel(),
+                makeDetailView: { game in
+                  GameDetailView(viewModel: injection.provideDetailViewModel(game: game))
+                }
+              )
             }
           )
         }
