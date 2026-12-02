@@ -25,7 +25,7 @@ The project is structured as a **modularized multi-package architecture** using 
 | **Local Persistence** | [RealmSwift](https://github.com/realm/realm-swift) (`20.0.6`) |
 | **Image Loading & Caching** | [CachedAsyncImage](https://github.com/lorenzofiamingo/swiftui-cached-async-image) (`2.1.1`) + `URLCache` |
 | **Modularization** | Local Swift Package Manager (`XCLocalSwiftPackageReference`) |
-| **CI** | GitHub Actions (`.github/workflows/ci.yml` on `xcode-27`) |
+| **CI** | GitHub Actions (`pull_request.yml` & `main.yml` on `xcode-27`) |
 | **Target Platform** | iOS 27.0+ |
 
 ---
@@ -117,7 +117,8 @@ All 6 local packages under `Modules/` are linked to `ZayGamingReborn.xcodeproj` 
 ```text
 ZayGamingReborn/
 ├── .github/workflows/
-│   └── ci.yml                          # GitHub Actions build check
+│   ├── pull_request.yml                # GitHub Actions PR build check
+│   └── main.yml                        # GitHub Actions main branch push check
 ├── Config/                             # Build configuration (Secrets.xcconfig)
 ├── Modules/
 │   ├── Core/                           # Clean Architecture protocols, errors, Endpoint, APIConfig
