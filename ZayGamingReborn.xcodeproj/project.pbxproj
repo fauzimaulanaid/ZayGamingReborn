@@ -125,10 +125,10 @@
 			packageReferences = (
 				DE3C86923084D85100799787 /* XCRemoteSwiftPackageReference "swiftui-cached-async-image" */,
 				DEB192AA308AFE6100B44DEA /* XCRemoteSwiftPackageReference "Alamofire" */,
-				DE65E7C130BBE1CF0039D3B1 /* XCLocalSwiftPackageReference "Modules/Core" */,
-				DEF0010130CC000100000001 /* XCLocalSwiftPackageReference "Modules/CommonUI" */,
+				DE65E7C130BBE1CF0039D3B1 /* XCRemoteSwiftPackageReference "ZayGamingReborn-Core-Module" */,
+				DEF0010130CC000100000001 /* XCRemoteSwiftPackageReference "ZayGamingReborn-CommonUI-Module" */,
 				DEF0020130CC000200000001 /* XCLocalSwiftPackageReference "Modules/About" */,
-				DEF0030130CC000300000001 /* XCLocalSwiftPackageReference "Modules/Favorite" */,
+				DEF0030130CC000300000001 /* XCRemoteSwiftPackageReference "ZayGamingReborn-Favorite-Module" */,
 				DEF0040130CC000400000001 /* XCLocalSwiftPackageReference "Modules/Home" */,
 				DEF0050130CC000500000001 /* XCLocalSwiftPackageReference "Modules/Detail" */,
 				DEDE1ADF30BC087A0076855C /* XCRemoteSwiftPackageReference "realm-swift" */,
@@ -373,21 +373,9 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		DE65E7C130BBE1CF0039D3B1 /* XCLocalSwiftPackageReference "Modules/Core" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = Modules/Core;
-		};
-		DEF0010130CC000100000001 /* XCLocalSwiftPackageReference "Modules/CommonUI" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = Modules/CommonUI;
-		};
 		DEF0020130CC000200000001 /* XCLocalSwiftPackageReference "Modules/About" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Modules/About;
-		};
-		DEF0030130CC000300000001 /* XCLocalSwiftPackageReference "Modules/Favorite" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = Modules/Favorite;
 		};
 		DEF0040130CC000400000001 /* XCLocalSwiftPackageReference "Modules/Home" */ = {
 			isa = XCLocalSwiftPackageReference;
@@ -400,6 +388,30 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		DE65E7C130BBE1CF0039D3B1 /* XCRemoteSwiftPackageReference "ZayGamingReborn-Core-Module" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/fauzimaulanaid/ZayGamingReborn-Core-Module.git";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
+		DEF0010130CC000100000001 /* XCRemoteSwiftPackageReference "ZayGamingReborn-CommonUI-Module" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/fauzimaulanaid/ZayGamingReborn-CommonUI-Module.git";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
+		DEF0030130CC000300000001 /* XCRemoteSwiftPackageReference "ZayGamingReborn-Favorite-Module" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/fauzimaulanaid/ZayGamingReborn-Favorite-Module.git";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
 		DE3C86923084D85100799787 /* XCRemoteSwiftPackageReference "swiftui-cached-async-image" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/lorenzofiamingo/swiftui-cached-async-image";
@@ -434,6 +446,7 @@
 		};
 		DE65E7C230BBE1CF0039D3B1 /* Core */ = {
 			isa = XCSwiftPackageProductDependency;
+			package = DE65E7C130BBE1CF0039D3B1 /* XCRemoteSwiftPackageReference "ZayGamingReborn-Core-Module" */;
 			productName = Core;
 		};
 		DEB192AB308AFE6100B44DEA /* Alamofire */ = {
@@ -448,6 +461,7 @@
 		};
 		DEF0010230CC000100000002 /* CommonUI */ = {
 			isa = XCSwiftPackageProductDependency;
+			package = DEF0010130CC000100000001 /* XCRemoteSwiftPackageReference "ZayGamingReborn-CommonUI-Module" */;
 			productName = CommonUI;
 		};
 		DEF0020230CC000200000002 /* About */ = {
@@ -456,6 +470,7 @@
 		};
 		DEF0030230CC000300000002 /* Favorite */ = {
 			isa = XCSwiftPackageProductDependency;
+			package = DEF0030130CC000300000001 /* XCRemoteSwiftPackageReference "ZayGamingReborn-Favorite-Module" */;
 			productName = Favorite;
 		};
 		DEF0040230CC000400000002 /* Home */ = {

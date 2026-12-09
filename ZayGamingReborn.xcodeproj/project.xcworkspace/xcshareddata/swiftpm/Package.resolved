@@ -1,5 +1,5 @@
 {
-  "originHash" : "d89bdd648b9426b5fd43ea4ea30e14b0fa0d1cd6d76f71ace998fa5bc876365c",
+  "originHash" : "b985f7ae3e84810dff6f37fd8a3ce0a4790a801488db8e1161d43d8e450b3727",
   "pins" : [
     {
       "identity" : "alamofire",
@@ -35,6 +35,33 @@
       "state" : {
         "revision" : "467a3d17479887943ab917a379e62bbaff60ac8a",
         "version" : "2.1.1"
+      }
+    },
+    {
+      "identity" : "zaygamingreborn-commonui-module",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/fauzimaulanaid/ZayGamingReborn-CommonUI-Module.git",
+      "state" : {
+        "branch" : "main",
+        "revision" : "0e935402f7f4b4f548d987431233a64f2f109d1e"
+      }
+    },
+    {
+      "identity" : "zaygamingreborn-core-module",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/fauzimaulanaid/ZayGamingReborn-Core-Module.git",
+      "state" : {
+        "branch" : "main",
+        "revision" : "a461092d165adbdc00a9b599ac2bdd87026fc3bf"
+      }
+    },
+    {
+      "identity" : "zaygamingreborn-favorite-module",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/fauzimaulanaid/ZayGamingReborn-Favorite-Module.git",
+      "state" : {
+        "branch" : "main",
+        "revision" : "7264d15dc428b0de03666f1f09c26622efe0d37c"
       }
     }
   ],

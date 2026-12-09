@@ -12,16 +12,16 @@ let package = Package(
     ),
   ],
   dependencies: [
-    .package(path: "../Core"),
-    .package(path: "../CommonUI"),
+    .package(url: "https://github.com/fauzimaulanaid/ZayGamingReborn-Core-Module.git", branch: "main"),
+    .package(url: "https://github.com/fauzimaulanaid/ZayGamingReborn-CommonUI-Module.git", branch: "main"),
     .package(url: "https://github.com/Alamofire/Alamofire.git", .upToNextMajor(from: "5.12.2"))
   ],
   targets: [
     .target(
       name: "Detail",
       dependencies: [
-        "Core",
-        "CommonUI",
+        .product(name: "Core", package: "ZayGamingReborn-Core-Module"),
+        .product(name: "CommonUI", package: "ZayGamingReborn-CommonUI-Module"),
         "Alamofire"
       ],
       swiftSettings: [
