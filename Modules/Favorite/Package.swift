@@ -12,16 +12,16 @@ let package = Package(
     ),
   ],
   dependencies: [
-    .package(path: "../Core"),
-    .package(path: "../CommonUI"),
+    .package(url: "https://github.com/fauzimaulanaid/ZayGamingReborn-Core-Module.git", branch: "main"),
+    .package(url: "https://github.com/fauzimaulanaid/ZayGamingReborn-CommonUI-Module.git", branch: "main"),
     .package(url: "https://github.com/realm/realm-swift.git", exact: "20.0.6")
   ],
   targets: [
     .target(
       name: "Favorite",
       dependencies: [
-        "Core",
-        "CommonUI",
+        .product(name: "Core", package: "ZayGamingReborn-Core-Module"),
+        .product(name: "CommonUI", package: "ZayGamingReborn-CommonUI-Module"),
         .product(name: "RealmSwift", package: "realm-swift")
       ],
       swiftSettings: [
