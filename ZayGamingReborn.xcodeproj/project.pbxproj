@@ -392,24 +392,24 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/fauzimaulanaid/ZayGamingReborn-Core-Module.git";
 			requirement = {
-				branch = main;
-				kind = branch;
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
 			};
 		};
 		DEF0010130CC000100000001 /* XCRemoteSwiftPackageReference "ZayGamingReborn-CommonUI-Module" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/fauzimaulanaid/ZayGamingReborn-CommonUI-Module.git";
 			requirement = {
-				branch = main;
-				kind = branch;
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
 			};
 		};
 		DEF0030130CC000300000001 /* XCRemoteSwiftPackageReference "ZayGamingReborn-Favorite-Module" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/fauzimaulanaid/ZayGamingReborn-Favorite-Module.git";
 			requirement = {
-				branch = main;
-				kind = branch;
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.2;
 			};
 		};
 		DE3C86923084D85100799787 /* XCRemoteSwiftPackageReference "swiftui-cached-async-image" */ = {

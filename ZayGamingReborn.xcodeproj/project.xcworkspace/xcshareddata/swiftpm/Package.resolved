@@ -42,8 +42,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/fauzimaulanaid/ZayGamingReborn-CommonUI-Module.git",
       "state" : {
-        "branch" : "main",
-        "revision" : "0e935402f7f4b4f548d987431233a64f2f109d1e"
+        "revision" : "0e935402f7f4b4f548d987431233a64f2f109d1e",
+        "version" : "1.0.0"
       }
     },
     {
@@ -51,8 +51,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/fauzimaulanaid/ZayGamingReborn-Core-Module.git",
       "state" : {
-        "branch" : "main",
-        "revision" : "a461092d165adbdc00a9b599ac2bdd87026fc3bf"
+        "revision" : "a461092d165adbdc00a9b599ac2bdd87026fc3bf",
+        "version" : "1.0.0"
       }
     },
     {
@@ -60,8 +60,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/fauzimaulanaid/ZayGamingReborn-Favorite-Module.git",
       "state" : {
-        "branch" : "main",
-        "revision" : "7264d15dc428b0de03666f1f09c26622efe0d37c"
+        "revision" : "254111ac3d437aff0e5191f3ce64e9751a93d235",
+        "version" : "1.0.2"
       }
     }
   ],

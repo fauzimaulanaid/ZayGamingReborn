@@ -12,8 +12,8 @@ let package = Package(
     ),
   ],
   dependencies: [
-    .package(url: "https://github.com/fauzimaulanaid/ZayGamingReborn-Core-Module.git", branch: "main"),
-    .package(url: "https://github.com/fauzimaulanaid/ZayGamingReborn-CommonUI-Module.git", branch: "main"),
+    .package(url: "https://github.com/fauzimaulanaid/ZayGamingReborn-Core-Module.git", from: "1.0.0"),
+    .package(url: "https://github.com/fauzimaulanaid/ZayGamingReborn-CommonUI-Module.git", from: "1.0.0"),
     .package(url: "https://github.com/Alamofire/Alamofire.git", .upToNextMajor(from: "5.12.2"))
   ],
   targets: [
