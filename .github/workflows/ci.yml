@@ -14,8 +14,8 @@ permissions:
   contents: read
 
 jobs:
-  build:
-    name: Build
+  build-and-test:
+    name: Build & Test
     runs-on: xcode-27
     timeout-minutes: 30
 
@@ -37,14 +37,43 @@ jobs:
           key: spm-${{ runner.os }}-${{ hashFiles('**/Package.resolved') }}
           restore-keys: spm-${{ runner.os }}-
 
-      - name: Build
+      - name: Boot iOS Simulator
+        run: |
+          SIM_ID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, re, sys
+          data = json.load(sys.stdin)
+          candidates = []
+          for runtime, devices in sorted(data.get("devices", {}).items(), reverse=True):
+              if "iOS" not in runtime:
+                  continue
+              for device in devices:
+                  name = device.get("name", "")
+                  if device.get("isAvailable") and "iPhone" in name:
+                      candidates.append(device)
+          for device in candidates:
+              if re.match(r"^iPhone \d+", device.get("name", "")):
+                  print(device["udid"])
+                  sys.exit(0)
+          if candidates:
+              print(candidates[0]["udid"])
+              sys.exit(0)
+          sys.exit(1)
+          ')
+          echo "Booting simulator $SIM_ID"
+          xcrun simctl boot "$SIM_ID" || true
+          xcrun simctl bootstatus "$SIM_ID" -b
+          echo "SIM_ID=$SIM_ID" >> "$GITHUB_ENV"
+
+      - name: Build and Test
         run: |
           set -o pipefail
-          xcodebuild build \
+          xcodebuild test \
             -project ZayGamingReborn.xcodeproj \
             -scheme ZayGamingReborn \
             -configuration Debug \
-            -destination 'generic/platform=iOS Simulator' \
+            -destination "platform=iOS Simulator,id=$SIM_ID" \
+            -parallel-testing-enabled NO \
+            -enableCodeCoverage YES \
             -skipPackagePluginValidation \
             -skipMacroValidation \
             CODE_SIGNING_ALLOWED=NO \

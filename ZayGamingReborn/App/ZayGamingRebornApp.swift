@@ -19,7 +19,9 @@ struct ZayGamingRebornApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil {
+                ContentView()
+            }
         }
     }
 }
