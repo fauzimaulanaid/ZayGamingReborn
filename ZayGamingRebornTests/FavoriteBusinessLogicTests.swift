@@ -42,6 +42,36 @@ final class FavoriteBusinessLogicTests: XCTestCase {
     XCTAssertEqual(mappedDomain, domain)
   }
 
+  func testFavoriteRepositoryMapsEntitiesAndDelegatesMutations() {
+    let locale = MockFavoriteLocaleDataSource()
+    let repository = FavoriteRepository(locale: locale)
+    let game = GameModel(id: 55, posterUrl: "https://example.com/55.jpg", gameTitle: "Hades II")
+
+    let addExpectation = expectation(description: "Added entity")
+    var added = false
+    repository.addGameToFavorite(game)
+      .sink(receiveCompletion: { _ in addExpectation.fulfill() }, receiveValue: { added = $0 })
+      .store(in: &cancellables)
+
+    let listExpectation = expectation(description: "Listed mapped games")
+    var listedGames: [GameModel] = []
+    repository.getFavoriteGames()
+      .sink(receiveCompletion: { _ in listExpectation.fulfill() }, receiveValue: { listedGames = $0 })
+      .store(in: &cancellables)
+
+    let deleteExpectation = expectation(description: "Deleted game")
+    var deleted = false
+    repository.deleteGameFromFavorite(gameId: 55)
+      .sink(receiveCompletion: { _ in deleteExpectation.fulfill() }, receiveValue: { deleted = $0 })
+      .store(in: &cancellables)
+
+    wait(for: [addExpectation, listExpectation, deleteExpectation], timeout: 1.0)
+    XCTAssertTrue(added)
+    XCTAssertEqual(listedGames, [game])
+    XCTAssertTrue(deleted)
+    XCTAssertTrue(locale.entities.isEmpty)
+  }
+
   func testFavoriteInteractorFetchesAndDeletesFavorites() {
     let game = GameModel(id: 12, posterUrl: "https://example.com/12.jpg", gameTitle: "Celeste")
     let repository = MockFavoriteRepository(games: [game])
@@ -91,6 +121,30 @@ final class FavoriteBusinessLogicTests: XCTestCase {
     let updated = FavoriteGameViewModel.reduce(initial, .loadingFailed("Database error"))
 
     XCTAssertEqual(updated.phase, .failed("Database error"))
+  }
+
+}
+
+private final class MockFavoriteLocaleDataSource: FavoriteLocaleDataSourceProtocol {
+
+  private(set) var entities: [FavoriteGameEntity] = []
+
+  func getFavoriteGames() -> AnyPublisher<[FavoriteGameEntity], Error> {
+    Just(entities).setFailureType(to: Error.self).eraseToAnyPublisher()
+  }
+
+  func addGameToFavorite(_ favoriteGame: FavoriteGameEntity) -> AnyPublisher<Bool, Error> {
+    entities.append(favoriteGame)
+    return Just(true).setFailureType(to: Error.self).eraseToAnyPublisher()
+  }
+
+  func deleteGameFromFavorite(gameId id: Int) -> AnyPublisher<Bool, Error> {
+    entities.removeAll { $0.id == id }
+    return Just(true).setFailureType(to: Error.self).eraseToAnyPublisher()
+  }
+
+  func isGameFavorite(gameId id: Int) -> AnyPublisher<Bool, Error> {
+    Just(entities.contains { $0.id == id }).setFailureType(to: Error.self).eraseToAnyPublisher()
   }
 
 }

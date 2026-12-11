@@ -21,6 +21,7 @@
 		DEF1001330DD001300000001 /* Favorite in Frameworks */ = {isa = PBXBuildFile; productRef = DEF1002330DD002300000001 /* Favorite */; };
 		DEF1001430DD001400000001 /* Home in Frameworks */ = {isa = PBXBuildFile; productRef = DEF1002430DD002400000001 /* Home */; };
 		DEF1001530DD001500000001 /* Detail in Frameworks */ = {isa = PBXBuildFile; productRef = DEF1002530DD002500000001 /* Detail */; };
+		DEF1001630DD001600000001 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = DEF1002630DD002600000001 /* Alamofire */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -75,6 +76,7 @@
 				DEF1001330DD001300000001 /* Favorite in Frameworks */,
 				DEF1001430DD001400000001 /* Home in Frameworks */,
 				DEF1001530DD001500000001 /* Detail in Frameworks */,
+				DEF1001630DD001600000001 /* Alamofire in Frameworks */,
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -154,6 +156,7 @@
 				DEF1002330DD002300000001 /* Favorite */,
 				DEF1002430DD002400000001 /* Home */,
 				DEF1002530DD002500000001 /* Detail */,
+				DEF1002630DD002600000001 /* Alamofire */,
 			);
 			productName = ZayGamingRebornTests;
 			productReference = DEF1000330DD000300000001 /* ZayGamingRebornTests.xctest */;
@@ -637,6 +640,11 @@
 		DEF1002530DD002500000001 /* Detail */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = Detail;
+		};
+		DEF1002630DD002600000001 /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DEB192AA308AFE6100B44DEA /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

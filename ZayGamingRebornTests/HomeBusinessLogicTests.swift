@@ -120,40 +120,43 @@ final class HomeBusinessLogicTests: XCTestCase {
     XCTAssertEqual(receivedGames, [expectedGame])
   }
 
-  func testHomeViewModelLoadsGamesOnAppear() {
+  func testHomeViewModelLoadsGamesOnAppear() async {
     let expectedGame = GameModel(id: 99, posterUrl: "https://example.com/99.jpg", gameTitle: "Elden Ring")
     let useCase = MockHomeUseCase(result: .success([expectedGame]))
     let viewModel = HomeViewModel(homeUseCase: useCase)
-    let expectation = expectation(description: "ViewModel loads games on main queue")
 
     viewModel.send(.onAppear)
     XCTAssertEqual(viewModel.state.phase, .loading)
 
-    DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-      expectation.fulfill()
-    }
-    wait(for: [expectation], timeout: 1.0)
+    await waitUntil { viewModel.state.phase != .loading }
 
     XCTAssertEqual(viewModel.state.phase, .loaded)
     XCTAssertEqual(viewModel.state.games, [expectedGame])
   }
 
-  func testHomeViewModelTransitionsToFailedStateOnError() {
+  func testHomeViewModelTransitionsToFailedStateOnError() async {
     let useCase = MockHomeUseCase(result: .failure(APIError.invalidURL))
     let viewModel = HomeViewModel(homeUseCase: useCase)
-    let expectation = expectation(description: "ViewModel handles failure on main queue")
 
     viewModel.send(.onAppear)
 
-    DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-      expectation.fulfill()
-    }
-    wait(for: [expectation], timeout: 1.0)
+    await waitUntil { viewModel.state.phase != .loading }
 
     if case .failed(let message) = viewModel.state.phase {
       XCTAssertFalse(message.isEmpty)
     } else {
       XCTFail("Expected failed phase, got \(viewModel.state.phase)")
+    }
+  }
+
+  private func waitUntil(
+    timeout: Duration = .seconds(1),
+    condition: () -> Bool
+  ) async {
+    let deadline = ContinuousClock.now + timeout
+    while !condition() && ContinuousClock.now < deadline {
+      await Task.yield()
+      try? await Task.sleep(for: .milliseconds(5))
     }
   }
 

@@ -87,7 +87,37 @@ final class DetailBusinessLogicTests: XCTestCase {
     XCTAssertEqual(repository.addedGameIds, [42])
   }
 
-  func testGameDetailViewModelLoadsDetailAndTogglesFavorite() {
+  func testGameDetailRepositoryDelegatesFavoriteOperations() {
+    let sampleGame = GameModel(id: 42, posterUrl: "https://example.com/42.jpg", gameTitle: "Hollow Knight")
+    let favoriteRepo = MockGameFavoriteRepository()
+    let repository = GameDetailRepository(favoriteRepository: favoriteRepo)
+
+    let addExpectation = expectation(description: "Added favorite")
+    var addResult = false
+    repository.addGameToFavorite(sampleGame)
+      .sink(receiveCompletion: { _ in addExpectation.fulfill() }, receiveValue: { addResult = $0 })
+      .store(in: &cancellables)
+
+    let checkExpectation = expectation(description: "Checked favorite")
+    var isFavorite = false
+    repository.isGameFavorite(gameId: 42)
+      .sink(receiveCompletion: { _ in checkExpectation.fulfill() }, receiveValue: { isFavorite = $0 })
+      .store(in: &cancellables)
+
+    let deleteExpectation = expectation(description: "Deleted favorite")
+    var deleteResult = false
+    repository.deleteGameFromFavorite(gameId: 42)
+      .sink(receiveCompletion: { _ in deleteExpectation.fulfill() }, receiveValue: { deleteResult = $0 })
+      .store(in: &cancellables)
+
+    wait(for: [addExpectation, checkExpectation, deleteExpectation], timeout: 1.0)
+    XCTAssertTrue(addResult)
+    XCTAssertTrue(isFavorite)
+    XCTAssertTrue(deleteResult)
+    XCTAssertTrue(favoriteRepo.favoriteIDs.isEmpty)
+  }
+
+  func testGameDetailViewModelLoadsDetailAndTogglesFavorite() async {
     let sampleGame = GameModel(id: 42, posterUrl: "https://example.com/42.jpg", gameTitle: "Hollow Knight")
     let expectedDetail = GameDetailModel(
       id: 42,
@@ -99,28 +129,51 @@ final class DetailBusinessLogicTests: XCTestCase {
     let useCase = MockDetailUseCase(detailResult: .success(expectedDetail), isFavorite: false)
     let viewModel = GameDetailViewModel(game: sampleGame, detailUseCase: useCase)
 
-    let loadExpectation = expectation(description: "Detail and favorite status loaded")
     viewModel.send(.onAppear)
     XCTAssertEqual(viewModel.state.phase, .loading)
 
-    DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-      loadExpectation.fulfill()
-    }
-    wait(for: [loadExpectation], timeout: 1.0)
+    await waitUntil { viewModel.state.phase != .loading }
 
     XCTAssertEqual(viewModel.state.phase, .loaded)
     XCTAssertEqual(viewModel.state.detail, expectedDetail)
     XCTAssertFalse(viewModel.state.isFavorite)
 
-    let toggleExpectation = expectation(description: "Favorite toggled")
     viewModel.send(.favoriteTapped)
 
-    DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-      toggleExpectation.fulfill()
-    }
-    wait(for: [toggleExpectation], timeout: 1.0)
+    await waitUntil { viewModel.state.isFavorite }
 
     XCTAssertTrue(viewModel.state.isFavorite)
+  }
+
+  private func waitUntil(
+    timeout: Duration = .seconds(1),
+    condition: () -> Bool
+  ) async {
+    let deadline = ContinuousClock.now + timeout
+    while !condition() && ContinuousClock.now < deadline {
+      await Task.yield()
+      try? await Task.sleep(for: .milliseconds(5))
+    }
+  }
+
+}
+
+private final class MockGameFavoriteRepository: GameFavoriteRepository {
+
+  private(set) var favoriteIDs: Set<Int> = []
+
+  func addGameToFavorite(_ game: GameModel) -> AnyPublisher<Bool, Error> {
+    favoriteIDs.insert(game.id)
+    return Just(true).setFailureType(to: Error.self).eraseToAnyPublisher()
+  }
+
+  func deleteGameFromFavorite(gameId id: Int) -> AnyPublisher<Bool, Error> {
+    favoriteIDs.remove(id)
+    return Just(true).setFailureType(to: Error.self).eraseToAnyPublisher()
+  }
+
+  func isGameFavorite(gameId id: Int) -> AnyPublisher<Bool, Error> {
+    Just(favoriteIDs.contains(id)).setFailureType(to: Error.self).eraseToAnyPublisher()
   }
 
 }
